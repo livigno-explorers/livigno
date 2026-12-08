@@ -22,14 +22,13 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
   <script type="module" src="js/main.js"></script>
-  <script type="module" src="js/weather.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
   <header>
     <p class="notice" role="note">Studentenprojekt – nur für Lehrzwecke · CZU Prag · keine offizielle Website von Livigno</p>
     <div class="app-bar">
-      <a class="brand" href="index-de.html"><img src="img/logo.svg" alt="" width="40" height="40">Livigno</a>
+      <a class="brand" href="index-de.html"><img src="img/logo.svg" alt="" width="40" height="40"><span class="brand-text">Livigno</span></a>
       <nav class="main-nav" aria-label="Hauptmenü">
       <ul>
         <li><a href="index-de.html"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></span><span class="short">Start</span><span class="full">Start</span></a></li>
@@ -40,6 +39,7 @@
       </ul>
     </nav>
       <span class="spacer"></span>
+      <a class="weather-chip" href="winter-de.html#snow-title" data-weather-chip hidden><span class="wx-icon" data-wx-icon></span><span class="visually-hidden">Wetter in Livigno jetzt: </span><span data-wx-temp></span><span class="visually-hidden" data-wx-sky></span></a>
       <form class="search js-only" role="search" aria-label="Schnellsuche" action="summer-de.html" method="get">
         <label class="visually-hidden" for="site-search">Touren suchen</label>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
@@ -53,7 +53,7 @@
 
   <main id="main" tabindex="-1">
     <section class="photo-hero" aria-labelledby="page-title">
-      <img src="img/photos/hero-winter-960.webp" srcset="img/photos/hero-winter-480.webp 480w, img/photos/hero-winter-680.webp 680w, img/photos/hero-winter-760.webp 760w, img/photos/hero-winter-960.webp 960w" sizes="100vw" alt="Das verschneite Tal von Livigno" width="1600" height="900" fetchpriority="high" decoding="async">
+      <img src="img/photos/hero-winter-960.webp" srcset="img/photos/hero-winter-480.webp 480w, img/photos/hero-winter-560.webp 560w, img/photos/hero-winter-680.webp 680w, img/photos/hero-winter-760.webp 760w, img/photos/hero-winter-960.webp 960w" sizes="100vw" alt="Das verschneite Tal von Livigno" width="1600" height="900" fetchpriority="high" decoding="async">
       <div class="hero-inner">
         <p class="eyebrow">Winter</p>
         <h1 id="page-title">Winter in Livigno</h1>
@@ -74,6 +74,7 @@
         <h2 id="snow-title">Wetter und Schnee aktuell</h2>
         <div class="fact weather" data-weather>
           <dl>
+            <dt>Himmel</dt><dd class="wx-sky" data-w="sky">–</dd>
             <dt>Temperatur</dt><dd data-w="temperature">–</dd>
             <dt>Schneehöhe</dt><dd data-w="snow">–</dd>
             <dt>Neuschnee (letzte Stunde)</dt><dd data-w="snowfall">–</dd>
@@ -107,7 +108,7 @@
       <div class="grid grid-3">
 
         <article class="card card-elevated">
-          <img src="img/photos/ski-800.webp" srcset="img/photos/ski-480.webp 480w, img/photos/ski-680.webp 680w, img/photos/ski-760.webp 760w, img/photos/ski-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Skifahrer auf einer breiten Piste" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/ski-800.webp" srcset="img/photos/ski-480.webp 480w, img/photos/ski-560.webp 560w, img/photos/ski-680.webp 680w, img/photos/ski-760.webp 760w, img/photos/ski-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Skifahrer auf einer breiten Piste" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body">
             <h3>Carosello 3000</h3>
             <p class="meta">Skigebiet</p>
@@ -117,7 +118,7 @@
         </article>
 
         <article class="card card-elevated">
-          <img src="img/photos/snowpark-800.webp" srcset="img/photos/snowpark-480.webp 480w, img/photos/snowpark-680.webp 680w, img/photos/snowpark-760.webp 760w, img/photos/snowpark-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Snowboarder in einem Snowpark" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/snowpark-800.webp" srcset="img/photos/snowpark-480.webp 480w, img/photos/snowpark-560.webp 560w, img/photos/snowpark-680.webp 680w, img/photos/snowpark-760.webp 760w, img/photos/snowpark-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Snowboarder in einem Snowpark" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body">
             <h3>Mottolino</h3>
             <p class="meta">Skigebiet · Snowpark</p>
@@ -127,7 +128,7 @@
         </article>
 
         <article class="card card-elevated">
-          <img src="img/photos/ski-school-550.webp" srcset="img/photos/ski-school-480.webp 480w, img/photos/ski-school-550.webp 550w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Zwei Skilehrer in blauen Uniformen blicken über ein verschneites Tal" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/ski-school-550.webp" srcset="img/photos/ski-school-480.webp 480w, img/photos/ski-school-550.webp 550w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Zwei Skilehrer in blauen Uniformen blicken über ein verschneites Tal" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body">
             <h3>Ski- und Snowboardschulen</h3>
             <p class="meta">Unterricht für alle Niveaus</p>

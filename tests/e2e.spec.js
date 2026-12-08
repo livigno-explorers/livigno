@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
   await page.route("https://api.open-meteo.com/**", (route) => route.fulfill({
     contentType: "application/json",
     body: JSON.stringify({
-      current: { time: "2026-11-12T10:00", temperature_2m: -3.2, snowfall: 0.4, snow_depth: 0.42, wind_speed_10m: 6.1 },
+      current: { time: "2026-11-12T10:00", temperature_2m: -3.2, weather_code: 73, snowfall: 0.4, snow_depth: 0.42, wind_speed_10m: 6.1 },
       current_units: { temperature_2m: "°C", snowfall: "cm", wind_speed_10m: "km/h" },
     }),
   }));
@@ -163,6 +163,30 @@ test.describe("Plan page", () => {
     await page.route("**/data/events.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
     await page.goto("plan.html#tab-events");
     await expect(page.locator("[data-events-status]")).toContainText("No events are planned");
+  });
+});
+
+test.describe("Weather", () => {
+  test("when a page opens and the weather API answers, then the header shows an icon and the temperature", async ({ page }) => {
+    await page.goto("index.html");
+    const chip = page.locator("[data-weather-chip]");
+    await expect(chip).toBeVisible();
+    await expect(chip).toContainText("-3 °C");
+    await expect(chip).toHaveAccessibleName(/Weather in Livigno now: -3 °C ?, Snow/);
+  });
+
+  test("when the Summer page opens, then it shows the sky, temperature and an 'Updated' time", async ({ page }) => {
+    await page.goto("summer.html");
+    await expect(page.locator("[data-weather] [data-w=sky]")).toContainText("Snow");
+    await expect(page.locator("[data-weather] [data-w=temperature]")).toContainText("-3.2 °C");
+    await expect(page.locator("[data-weather] [data-w=updated]")).toContainText("Updated");
+  });
+
+  test("when the weather API fails, then the header chip stays hidden and nothing breaks", async ({ page }) => {
+    await page.route("https://api.open-meteo.com/**", (route) => route.fulfill({ status: 500, body: "" }));
+    await page.goto("index.html");
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("[data-weather-chip]")).toBeHidden();
   });
 });
 

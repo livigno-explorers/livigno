@@ -29,7 +29,7 @@ function el(tag, attrs = {}, text) {
 
 function trailCard(t) {
   const card = el("article", { class: "card card-outlined" });
-  card.append(el("img", { src: `img/photos/${t.image}-800.webp`, srcset: `img/photos/${t.image}-480.webp 480w, img/photos/${t.image}-680.webp 680w, img/photos/${t.image}-760.webp 760w, img/photos/${t.image}-800.webp 800w`, sizes: "(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)", alt: t.alt, width: "1200", height: "800", loading: "lazy", decoding: "async" }));
+  card.append(el("img", { src: `img/photos/${t.image}-800.webp`, srcset: `img/photos/${t.image}-480.webp 480w, img/photos/${t.image}-560.webp 560w, img/photos/${t.image}-680.webp 680w, img/photos/${t.image}-760.webp 760w, img/photos/${t.image}-800.webp 800w`, sizes: "(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)", alt: t.alt, width: "1200", height: "800", loading: "lazy", decoding: "async" }));
   const body = el("div", { class: "card-body" });
   body.append(el("h3", {}, t.name), el("p", { class: "meta" }, `${TYPE[t.type]} · ${tr(t.level)}`), el("p", {}, t.text));
   const actions = el("div", { class: "card-actions" });

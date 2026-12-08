@@ -5,7 +5,7 @@ files in this ZIP. Status: **Met** / **Partly met** / **Not met**. "Met" is only
 something you can open or run. All Lighthouse numbers are **lab results** (simulated mobile, local server), **not field data
 from real users**.
 
-Evidence key: `T:` = test in `tests/e2e.spec.js` (output in `evidence/tests.txt`, 190 of 190 passed) ·
+Evidence key: `T:` = test in `tests/e2e.spec.js` (output in `evidence/tests.txt`, 196 of 196 passed) ·
 `LH` = `evidence/lighthouse/` · `W3C` = `evidence/w3c/` · `SS` = `evidence/screenshots/`.
 
 ## Summary
@@ -13,10 +13,10 @@ Evidence key: `T:` = test in `tests/e2e.spec.js` (output in `evidence/tests.txt`
 | Area | Met | Partly met | Not met |
 |---|---|---|---|
 | Course requirements A–K (44 items) | 38 | 6 | 0 |
-| PRD acceptance criteria (P1–P10, P12, P13; 37 criteria) | 36 | 1 | 0 |
+| PRD acceptance criteria (P1–P10, P12–P14; 41 criteria) | 40 | 1 | 0 |
 | DoD items (10) | 8 | 2 | 0 |
 
-Open points (all "partly met"): photo licences (C4, P6, DoD 7), screen reader and manual browser tests (E3, J1, DoD 10),
+Open points (all "partly met"): free licences for 16 photos from livigno.eu / Wikipedia (C4, P6, DoD 7), screen reader and manual browser tests (E3, J1, DoD 10),
 final visual design not drawn in Figma (C1), validator screenshot for JSON-LD (I4), and every author being able to explain
 the project (A6).
 
@@ -48,8 +48,8 @@ the project (A6).
 |---|---|---|
 | C1 Follows the team's Figma design (wireframes + final visual design) | Partly met | Layout, pages and components follow the Figma wireframes (mobile/tablet/desktop) – compare `SS` with the Figma link in `README.md`. The final colours and photos were designed in code, not drawn in Figma first |
 | C2 `design/DESIGN.md` with tokens, colour pairs + contrast, buttons, forms, focus, tone | Met | `design/DESIGN.md` |
-| C3 Logo + favicon SVG; photos WebP/AVIF in several widths; sources in `design/source/` | Met | `img/logo.svg` (header + favicon); `img/photos/*-480/680/760/….webp` + `widths.json`; `design/source/` |
-| C4 `design/ASSETS.md` with origin and licence of every asset | Partly met | `design/ASSETS.md` lists every asset, but 16 of 17 photos have no confirmed source/licence yet (stated openly there) |
+| C3 Logo + favicon SVG; photos WebP/AVIF in several widths; sources in `design/source/` | Met | `img/logo.svg` (header + favicon); `img/photos/*-480/560/680/760/….webp` + `widths.json`; `design/source/` |
+| C4 `design/ASSETS.md` with origin and licence of every asset | Partly met | `design/ASSETS.md` lists every asset with its origin; 16 photos come from livigno.eu / Wikipedia (found with Google Images) without a confirmed free licence – stated openly there and on `sources.html` |
 
 ### D. Responsive design
 
@@ -80,10 +80,10 @@ the project (A6).
 
 | ID | Status | Evidence |
 |---|---|---|
-| G1 LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 200 ms (mobile, local server) | Met | `LH/README.md`: worst LCP 2.48 s (Home), worst CLS 0.010, TBT 0 ms on all 24 pages |
-| G2 Performance ≥ 90 on every page | Met | 97–100 on all 24 pages (median of 3 runs) |
+| G1 LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 200 ms (mobile, local server) | Met | `LH/README.md`: worst LCP 2.41 s (Home), worst CLS 0.008, worst TBT 10 ms on all 24 pages |
+| G2 Performance ≥ 90 on every page | Met | 98–100 on all 24 pages (median of 3 runs) |
 | G3 Optimized images and fonts | Met | WebP + `srcset`/`sizes`, `width`/`height`, `loading="lazy"`, `fetchpriority="high"` on the hero; no web fonts (system fonts) |
-| G4 JavaScript size; large libraries justified | Met | No libraries; all JS ≈ 25 KB (10 KB gzipped); `PRD.md` §3 |
+| G4 JavaScript size; large libraries justified | Met | No libraries; all JS ≈ 30 KB (12 KB gzipped); `PRD.md` §3 |
 | G5 Lighthouse report for every page; lab-data note | Met | 24 HTML reports in `evidence/lighthouse/`; lab-data note there and at the top of this file |
 
 ### H. Backend and third-party API readiness
@@ -148,7 +148,7 @@ the project (A6).
 | **P5** Empty form → errors + focus to first field | Met | T: "when I send the empty contact form…" |
 | P5 Correct form → JSON to endpoint + thank-you | Met | T: "…thank-you message appears", "…mock endpoint as JSON" |
 | P5 Endpoint error → message, text kept | Met | T: "when the server answers with an error…" |
-| **P6** Every photo has a free licence and a credit | Partly met | Only 1 of 17 confirmed (`design/ASSETS.md`) |
+| **P6** Every photo has a free licence and a credit | Partly met | All 17 credited on `sources.html`; only 1 has a confirmed free licence (`design/ASSETS.md`) |
 | P6 Missing photo → labelled placeholder | Met | `src/illustrations.mjs`; placeholders used until a photo was added |
 | **P7** No JS: all tab sections visible with headings | Met | T: "when JavaScript is off…" |
 | P7 No JS: 6 trails and 6 events listed | Met | Same test |
@@ -173,6 +173,10 @@ the project (A6).
 | **P13** Plain light background, white panels | Met | `SS/*.jpg`, `css/style.css` (`body::before`) |
 | P13 axe enhanced contrast 0 violations | Met | T: "…enhanced contrast (WCAG 1.4.6 AAA)…" on 24 pages × 2 sizes |
 | P13 White text on photos ≥ 7:1 | Met | `evidence/photo-contrast-aaa.txt` (71 texts, 9 pages, 3 widths) |
+| **P14** Header weather icon + temperature when the API answers | Met | T: "Weather › …header shows an icon and the temperature" |
+| P14 Summer weather box with sky, temperature, wind, Updated | Met | T: "Weather › when the Summer page opens…" |
+| P14 API fails → icon hidden, message shown | Met | T: "Weather › when the weather API fails…"; `js/weather.js` |
+| P14 Every photo names its source | Met | `sources.html` credits table (generated from `data/photos.json`) |
 | **P11** Back end | – | Planned for next semester (not evaluated) |
 
 ## 3. Definition of Done (final state of the project)
@@ -180,12 +184,12 @@ the project (A6).
 | # | DoD item | Status | Evidence |
 |---|---|---|---|
 | 1 | Checked by hand at desktop and phone; no sideways scroll; keyboard only | Met | `SS`; T: "Layout", "Keyboard"; manual checks by Magadeline and Monika during every increment |
-| 2 | `npm test` passes (incl. AAA contrast) | Met | `evidence/tests.txt`: 190 passed |
+| 2 | `npm test` passes (incl. AAA contrast) | Met | `evidence/tests.txt`: 196 passed |
 | 3 | W3C 0 errors (HTML + CSS) | Met | `W3C/` |
 | 4 | Readable without JavaScript | Met | T: "Without JavaScript" |
 | 5 | Lighthouse mobile ≥ 90, LCP/CLS/TBT limits | Met | `LH/README.md` |
 | 6 | Packages exist, pinned, in the PRD | Met | `package.json` (2 pinned test packages), `npm view` OK, `PRD.md` §3 |
-| 7 | Every photo free licence + credit | Partly met | `design/ASSETS.md`: 16 photos still open |
+| 7 | Every photo free licence + credit | Partly met | Credits: all 17. Free licence: 1 of 17 (`design/ASSETS.md`) |
 | 8 | Team can explain every line; PRD + AI-LOG updated | Met | `PRD.md` decision log and `AI-LOG.md` updated on 8 Dec |
 | 9 | Images WebP/SVG with srcset, size, lazy | Met | `img/`; LH image audits pass |
 | 10 | Screen reader check noted | Partly met | Checklist in `evidence/accessibility-manual.md`, not yet filled in |
@@ -200,7 +204,8 @@ not by looking at the page:
 | P5 criterion (automated test) | The click on *Send* missed: errors shown on blur moved the button down just before the click | Fields are checked while typing, nothing moves under the mouse |
 | DoD 3 – W3C | The Plan page skipped a heading level (h1 → h3) | Added an h2 for the tab section |
 | DoD 4 – no JavaScript | 5 tab sections, all trails and all events were invisible with JavaScript off | Content is in the HTML; JavaScript only adds features |
-| DoD 5 – Lighthouse | Big photos: Home mobile score 82; after WebP the Home LCP was still 3.1 s | Compressed photos, then WebP in 4 widths with a correct `sizes` value: LCP 2.48 s, score 97 |
+| DoD 5 – Lighthouse | Big photos: Home mobile score 82; after WebP the Home LCP was still 3.1 s | Compressed photos, then WebP in several widths with a correct `sizes` value: LCP 2.48 s, score 97 |
+| DoD 5 – Lighthouse (after adding the header weather) | Italian and German Home LCP 2.55 s, just over the 2.5 s limit | Weather script loaded after the page; 560 px photo width for phones: LCP 2.3–2.4 s |
 | DoD 7 – free licence | One photo was a watermarked iStock image, another showed the wrong dish | Both removed |
 | DoD 2 – axe (German pages) | "Merken" button's accessible name did not contain the visible word | Visible word now starts the accessible name in every language |
 | Layout test | Header overflowed at 840–1024 px; long words overflowed on small phones | Search becomes an icon; long words break |

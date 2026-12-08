@@ -383,6 +383,37 @@ thead th { font-weight: 500; color: var(--md-on-surface-variant); border-bottom-
 .weather dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 0; }
 .weather dt { color: var(--md-on-surface-variant); }
 .weather dd { margin: 0; font-weight: 500; text-align: right; }
+.wx-sky { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.wx-sky svg { width: 24px; height: 24px; fill: var(--md-primary); color: var(--md-primary); flex: none; }
+.weather-wide { max-width: 480px; }
+
+/* Weather chip in the header (icon + temperature), filled in by js/weather.js */
+.weather-chip {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 10px; border-radius: var(--r-full);
+  color: var(--md-on-surface); font-weight: 600; font-size: .875rem; text-decoration: none; white-space: nowrap;
+}
+.weather-chip[hidden] { display: none; }
+.brand, .weather-chip, .wx-icon { flex: none; }
+.wx-icon svg { display: block; }
+.weather-chip:hover { background: var(--md-surface-container-high); }
+.weather-chip .wx-icon svg { width: 24px; height: 24px; fill: var(--md-primary); color: var(--md-primary); }
+/* Small phones: the logo alone is the home link (its name stays for screen readers), so the weather fits. */
+@media (width < 420px) {
+  .weather-chip { padding: 0 4px; }
+  .brand .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+/* 840–1023 px: the top tabs need all the room (German labels are long), so the chip is not shown there;
+   the weather is still on the Summer and Winter pages.
+   1024–1399 px: icon only (the temperature stays in its accessible name) and a slightly shorter search box. */
+@media (840px <= width < 1024px) {
+  .weather-chip { display: none; }
+  .brand .brand-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@media (1024px <= width < 1400px) {
+  .weather-chip [data-wx-temp] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .search input { width: 200px; }
+}
 .small { font-size: .8125rem; color: var(--md-on-surface-variant); }
 
 /* ---------- form (M3 outlined text fields with floating labels) ---------- */

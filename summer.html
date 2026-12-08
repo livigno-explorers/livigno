@@ -28,7 +28,7 @@
   <header>
     <p class="notice" role="note">Student project – for teaching purposes only · CZU Prague · not an official website of Livigno</p>
     <div class="app-bar">
-      <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40">Livigno</a>
+      <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40"><span class="brand-text">Livigno</span></a>
       <nav class="main-nav" aria-label="Main">
       <ul>
         <li><a href="index.html"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></span><span class="short">Home</span><span class="full">Home</span></a></li>
@@ -39,6 +39,7 @@
       </ul>
     </nav>
       <span class="spacer"></span>
+      <a class="weather-chip" href="winter.html#snow-title" data-weather-chip hidden><span class="wx-icon" data-wx-icon></span><span class="visually-hidden">Weather in Livigno now: </span><span data-wx-temp></span><span class="visually-hidden" data-wx-sky></span></a>
       <form class="search js-only" role="search" aria-label="Quick search" action="summer.html" method="get">
         <label class="visually-hidden" for="site-search">Search trails</label>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
@@ -52,7 +53,7 @@
 
   <main id="main" tabindex="-1">
     <section class="photo-hero" aria-labelledby="page-title">
-      <img src="img/photos/lake-800.webp" srcset="img/photos/lake-480.webp 480w, img/photos/lake-680.webp 680w, img/photos/lake-760.webp 760w, img/photos/lake-800.webp 800w" sizes="100vw" alt="Lago di Livigno in a green valley below the mountains" width="1600" height="900" fetchpriority="high" decoding="async">
+      <img src="img/photos/lake-800.webp" srcset="img/photos/lake-480.webp 480w, img/photos/lake-560.webp 560w, img/photos/lake-680.webp 680w, img/photos/lake-760.webp 760w, img/photos/lake-800.webp 800w" sizes="100vw" alt="Lago di Livigno in a green valley below the mountains" width="1600" height="900" fetchpriority="high" decoding="async">
       <div class="hero-inner">
         <p class="eyebrow">Summer</p>
         <h1 id="page-title">Summer in Livigno</h1>
@@ -61,6 +62,20 @@
     </section>
     <div class="page">
 
+
+    <section aria-labelledby="summer-weather-title">
+      <h2 id="summer-weather-title">Weather in Livigno now</h2>
+      <div class="fact weather weather-wide" data-weather>
+        <dl>
+          <dt>Sky</dt><dd class="wx-sky" data-w="sky">–</dd>
+          <dt>Temperature</dt><dd data-w="temperature">–</dd>
+          <dt>Wind</dt><dd data-w="wind">–</dd>
+        </dl>
+        <p class="small" role="status" aria-live="polite" data-w="updated"><span class="js-only">Loading live data…</span></p>
+        <noscript><p class="small">Live weather needs JavaScript. See the <a href="https://open-meteo.com/en/docs#latitude=46.538&amp;longitude=10.135">Open-Meteo forecast for Livigno</a>.</p></noscript>
+      </div>
+      <p class="small">Live data from the Open-Meteo weather API for the Livigno valley. In the mountains the weather changes fast – check the forecast before a long hike.</p>
+    </section>
 
     <section aria-labelledby="trails-title">
       <h2 id="trails-title">Trails</h2>
@@ -85,27 +100,27 @@
       <p class="status" role="status" aria-live="polite" data-trail-status>6 trails.</p>
       <div class="grid grid-3" data-trail-list>
         <article class="card card-outlined">
-          <img src="img/photos/lake-800.webp" srcset="img/photos/lake-480.webp 480w, img/photos/lake-680.webp 680w, img/photos/lake-760.webp 760w, img/photos/lake-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Lake below green mountains" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/lake-800.webp" srcset="img/photos/lake-480.webp 480w, img/photos/lake-560.webp 560w, img/photos/lake-680.webp 680w, img/photos/lake-760.webp 760w, img/photos/lake-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Lake below green mountains" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>Lago del Gallo loop</h3><p class="meta">Hiking · easy</p><p>A walk near the lake at the end of the valley.</p></div>
         </article>
         <article class="card card-outlined">
-          <img src="img/photos/hiking-800.webp" srcset="img/photos/hiking-480.webp 480w, img/photos/hiking-680.webp 680w, img/photos/hiking-760.webp 760w, img/photos/hiking-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Quiet side valley with meadows" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/hiking-800.webp" srcset="img/photos/hiking-480.webp 480w, img/photos/hiking-560.webp 560w, img/photos/hiking-680.webp 680w, img/photos/hiking-760.webp 760w, img/photos/hiking-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Quiet side valley with meadows" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>Valle Federia walk</h3><p class="meta">Hiking · easy</p><p>A quiet side valley with meadows and old huts.</p></div>
         </article>
         <article class="card card-outlined">
-          <img src="img/photos/village-800.webp" srcset="img/photos/village-480.webp 480w, img/photos/village-680.webp 680w, img/photos/village-760.webp 760w, img/photos/village-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Path above the village" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/village-800.webp" srcset="img/photos/village-480.webp 480w, img/photos/village-560.webp 560w, img/photos/village-680.webp 680w, img/photos/village-760.webp 760w, img/photos/village-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Path above the village" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>High meadows trail</h3><p class="meta">Hiking · medium</p><p>A longer walk with views over the village.</p></div>
         </article>
         <article class="card card-outlined">
-          <img src="img/photos/road-cycling-800.webp" srcset="img/photos/road-cycling-480.webp 480w, img/photos/road-cycling-680.webp 680w, img/photos/road-cycling-760.webp 760w, img/photos/road-cycling-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Road climbing to a mountain pass" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/road-cycling-800.webp" srcset="img/photos/road-cycling-480.webp 480w, img/photos/road-cycling-560.webp 560w, img/photos/road-cycling-680.webp 680w, img/photos/road-cycling-760.webp 760w, img/photos/road-cycling-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Road climbing to a mountain pass" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>Passo d'Eira route</h3><p class="meta">Cycling · medium</p><p>A road climb to the pass above Livigno.</p></div>
         </article>
         <article class="card card-outlined">
-          <img src="img/photos/road-cycling-800.webp" srcset="img/photos/road-cycling-480.webp 480w, img/photos/road-cycling-680.webp 680w, img/photos/road-cycling-760.webp 760w, img/photos/road-cycling-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Flat path along the valley" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/road-cycling-800.webp" srcset="img/photos/road-cycling-480.webp 480w, img/photos/road-cycling-560.webp 560w, img/photos/road-cycling-680.webp 680w, img/photos/road-cycling-760.webp 760w, img/photos/road-cycling-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Flat path along the valley" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>Valley cycle path</h3><p class="meta">Cycling · easy</p><p>A flat ride along the valley floor.</p></div>
         </article>
         <article class="card card-outlined">
-          <img src="img/photos/mtb-800.webp" srcset="img/photos/mtb-480.webp 480w, img/photos/mtb-680.webp 680w, img/photos/mtb-760.webp 760w, img/photos/mtb-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Mountain bike trail on a steep slope" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/mtb-800.webp" srcset="img/photos/mtb-480.webp 480w, img/photos/mtb-560.webp 560w, img/photos/mtb-680.webp 680w, img/photos/mtb-760.webp 760w, img/photos/mtb-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Mountain bike trail on a steep slope" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>Mottolino bike park</h3><p class="meta">Mountain bike · hard</p><p>Downhill and flow trails for experienced riders.</p></div>
         </article>
       </div>

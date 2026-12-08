@@ -29,7 +29,7 @@ Port 8080 busy? Use `node server.mjs 3000`.
 ## Stack
 
 Static HTML5, CSS3 (Grid + Flexbox) and plain JavaScript ES modules – **no framework and no runtime library**
-(all JavaScript ≈ 25 KB, 10 KB gzipped). Why: see `PRD.md` → Technical scope.
+(all JavaScript ≈ 30 KB, 12 KB gzipped). Why: see `PRD.md` → Technical scope.
 
 - `src/build.mjs` (Node) writes the 24 pages (8 pages × English, Italian, German) from shared header/footer and
   `src/i18n/*.json`. The finished pages are already in the ZIP; run `node src/build.mjs` only after changing the source.
@@ -42,8 +42,8 @@ Static HTML5, CSS3 (Grid + Flexbox) and plain JavaScript ES modules – **no fra
 | Page | File (EN) | IT / DE |
 |---|---|---|
 | Home | `index.html` | `index-it.html`, `index-de.html` |
-| Summer (trails, filters, "Plan my day") | `summer.html` | `-it`, `-de` |
-| Winter (live weather, tabs) | `winter.html` | `-it`, `-de` |
+| Summer (live weather, trails, filters, "Plan my day") | `summer.html` | `-it`, `-de` |
+| Winter (live weather and snow, tabs) | `winter.html` | `-it`, `-de` |
 | Food & local | `food.html` | `-it`, `-de` |
 | Plan your visit (tabs, events, FAQ, contact form) | `plan.html` | `-it`, `-de` |
 | Sources & image credits | `sources.html` | `-it`, `-de` |
@@ -70,7 +70,7 @@ Required components (B1): **form with validation** – contact form (`plan.html`
 ```sh
 npm install                      # @playwright/test + @axe-core/playwright (pinned versions)
 npx playwright install chromium  # once
-npm test                         # 190 end-to-end tests (desktop + mobile, all 3 languages)
+npm test                         # 196 end-to-end tests (desktop + mobile, all 3 languages)
 ```
 
 The tests start `node server.mjs 4173` themselves. They check every acceptance criterion in `PRD.md`: no console errors,
@@ -92,11 +92,11 @@ css/style.css             design tokens (Material Design 3) and responsive layou
 js/config.js              ALL API addresses (data, contact endpoint, weather API)
 js/api.js                 getJSON / postJSON (fetch with timeout and error handling)
 js/main.js                tabs, segmented buttons      js/trails.js   trails, filters, Plan my day
-js/weather.js             Open-Meteo weather           js/events.js   events (h-event)
+js/weather.js             weather icon in the header + weather boxes (Open-Meteo)          js/events.js   events (h-event)
 js/contact.js             form validation + sending    js/i18n.js     texts written by JavaScript (IT/DE)
 data/                     trails, events (EN/IT/DE mock data), photos.json (credits)
 img/logo.svg              logo and favicon (SVG)
-img/photos/*.webp         photos in up to 4 widths
+img/photos/*.webp         photos in up to 5 widths
 design/                   DESIGN.md, ASSETS.md, make-images.py, source/ (original JPGs, logo SVG)
 evidence/                 lighthouse/, w3c/, tests.txt, photo contrast, accessibility notes
 src/                      build.mjs, illustrations.mjs, i18n/ (IT/DE dictionaries)

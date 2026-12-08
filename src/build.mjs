@@ -83,9 +83,10 @@ ${extraHead}${scripts.map((s) => `  <script type="module" src="js/${s}"></script
   <header>
     <p class="notice" role="note">Student project – for teaching purposes only · CZU Prague · not an official website of Livigno</p>
     <div class="app-bar">
-      <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40">Livigno</a>
+      <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40"><span class="brand-text">Livigno</span></a>
       ${nav(file)}
       <span class="spacer"></span>
+      <a class="weather-chip" href="winter.html#snow-title" data-weather-chip hidden><span class="wx-icon" data-wx-icon></span><span class="visually-hidden">Weather in Livigno now: </span><span data-wx-temp></span><span class="visually-hidden" data-wx-sky></span></a>
       <form class="search js-only" role="search" aria-label="Quick search" action="summer.html" method="get">
         <label class="visually-hidden" for="site-search">Search trails</label>
         ${icon.search}
@@ -136,7 +137,7 @@ ${body}
 // Photos: optimized WebP files in several widths in img/photos/ (made from design/source/ by design/make-images.py;
 // list + credits: data/photos.json, shown on sources.html). The browser picks the right width with srcset + sizes.
 const WIDTHS = JSON.parse(fs.readFileSync(path.join(ROOT, "img/photos/widths.json"), "utf8"));
-const SIZES = { hero: "100vw", lead: "56px", card: "(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" };
+const SIZES = { hero: "100vw", lead: "56px", card: "(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" };
 const photo = (name, alt, { eager = false, w = 1200, h = 800, cls = "", sizes = cls === "lead-img" ? SIZES.lead : SIZES.card } = {}) => {
   const ws = WIDTHS[name].widths;
   const srcset = ws.map((x) => `img/photos/${name}-${x}.webp ${x}w`).join(", ");
@@ -319,6 +320,20 @@ pages["summer.html"] = layout({
     lead: "Lakes, high meadows and mountain passes. Search the trails or filter them by activity and difficulty, then save the ones you like to your day plan." }),
   body: `
 
+    <section aria-labelledby="summer-weather-title">
+      <h2 id="summer-weather-title">Weather in Livigno now</h2>
+      <div class="fact weather weather-wide" data-weather>
+        <dl>
+          <dt>Sky</dt><dd class="wx-sky" data-w="sky">–</dd>
+          <dt>Temperature</dt><dd data-w="temperature">–</dd>
+          <dt>Wind</dt><dd data-w="wind">–</dd>
+        </dl>
+        <p class="small" role="status" aria-live="polite" data-w="updated"><span class="js-only">Loading live data…</span></p>
+        <noscript><p class="small">Live weather needs JavaScript. See the <a href="https://open-meteo.com/en/docs#latitude=46.538&amp;longitude=10.135">Open-Meteo forecast for Livigno</a>.</p></noscript>
+      </div>
+      <p class="small">Live data from the Open-Meteo weather API for the Livigno valley. In the mountains the weather changes fast – check the forecast before a long hike.</p>
+    </section>
+
     <section aria-labelledby="trails-title">
       <h2 id="trails-title">Trails</h2>
       <form class="search-bar js-only" role="search" aria-label="Filter the trail list" data-trail-form>
@@ -369,7 +384,7 @@ pages["winter.html"] = layout({
   file: "winter.html",
   title: "Winter in Livigno – skiing, snowboarding and snow report",
   description: "Skiing and snowboarding in Livigno: current weather and snow, the Carosello 3000 and Mottolino ski areas, ski schools and ski pass information.",
-  scripts: ["main.js", "weather.js"],
+  scripts: ["main.js"],
   extraHead: '  <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>\n',
   hero: banner({ image: "hero-winter", alt: "Livigno valley covered in snow", eyebrow: "Winter", title: "Winter in Livigno",
     lead: "Long winters, two ski areas and a snow park. Check the conditions, compare the options and get your ski pass.",
@@ -387,6 +402,7 @@ pages["winter.html"] = layout({
         <h2 id="snow-title">Weather and snow now</h2>
         <div class="fact weather" data-weather>
           <dl>
+            <dt>Sky</dt><dd class="wx-sky" data-w="sky">–</dd>
             <dt>Temperature</dt><dd data-w="temperature">–</dd>
             <dt>Snow depth</dt><dd data-w="snow">–</dd>
             <dt>New snow (last hour)</dt><dd data-w="snowfall">–</dd>
@@ -581,19 +597,21 @@ pages["sources.html"] = layout({
       <ol>
         <li>Livigno. In: <i>Wikipedia: the free encyclopedia</i> [online]. San Francisco (CA): Wikimedia Foundation [cit. 2026-11-08]. Available from: <a href="https://en.wikipedia.org/wiki/Livigno">https://en.wikipedia.org/wiki/Livigno</a></li>
         <li>APT LIVIGNO. <i>Winter Olympic Games Milano Cortina 2026</i> [online]. [cit. 2026-11-08]. Available from: <a href="https://www.livigno.eu/en/winter-olympic-games-milano-cortina-2026">https://www.livigno.eu/en/winter-olympic-games-milano-cortina-2026</a></li>
+        <li>APT LIVIGNO. <i>Skiing in Livigno</i> [online]. [cit. 2026-12-08]. Available from: <a href="https://www.livigno.eu/en/skiing-livigno">https://www.livigno.eu/en/skiing-livigno</a></li>
+        <li>WIKIMEDIA COMMONS. <i>Category: Livigno</i> [online]. San Francisco (CA): Wikimedia Foundation [cit. 2026-12-08]. Available from: <a href="https://commons.wikimedia.org/wiki/Category:Livigno">https://commons.wikimedia.org/wiki/Category:Livigno</a></li>
         <li>OPEN-METEO. <i>Free Weather API</i> [online]. [cit. 2026-11-08]. Available from: <a href="https://open-meteo.com/">https://open-meteo.com/</a></li>
         <li>OPENSTREETMAP CONTRIBUTORS. <i>OpenStreetMap</i> [online]. [cit. 2026-11-08]. Available from: <a href="https://www.openstreetmap.org/copyright">https://www.openstreetmap.org/copyright</a></li>
         <li>GOOGLE. <i>Material Design 3</i> [online]. [cit. 2026-11-08]. Available from: <a href="https://m3.material.io/">https://m3.material.io/</a></li>
       </ol>
       <h2>Photo credits</h2>
-      <p>Photos are used under their free licences (for example Creative Commons) and credited below. The icons were drawn by the authors; the logo is an SVG drawing made for this project.</p>
+      <p>The hiking photo is used under the Unsplash licence. The other photos were found with Google Images and come from the official Livigno website (livigno.eu, APT Livigno) and from Wikipedia / Wikimedia Commons; for some of them the photographer is not named. They are © their owners and are used here only for this non-commercial student project. The icons were drawn by the authors; the logo is an SVG drawing made for this project.</p>
       <section class="table-wrap" tabindex="0" aria-label="Photo credits table">
         <table>
           <caption>Photos used on this website</caption>
           <thead><tr><th scope="col">Photo</th><th scope="col">Author</th><th scope="col">Licence</th><th scope="col">Source</th></tr></thead>
           <tbody>
 ${photos.map((p) => `            <tr><th scope="row">${esc(p.shows)}</th>${p.author
-  ? `<td>${esc(p.author)}</td><td>${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}">${esc(p.licence)}</a>` : esc(p.licence)}</td><td>${p.source ? `<a href="${esc(p.source)}">Link<span class="visually-hidden">,</span> <span class="visually-hidden">${esc(p.shows)}</span></a>` : "–"}</td>`
+  ? `<td>${esc(p.author)}</td><td>${p.licenceUrl ? `<a href="${esc(p.licenceUrl)}">${esc(p.licence)}</a>` : esc(p.licence)}</td><td>${p.source ? `<a href="${esc(p.source)}">${p.source2 ? "livigno.eu" : "Link"}<span class="visually-hidden">,</span> <span class="visually-hidden">${esc(p.shows)}</span></a>` : "–"}${p.source2 ? ` · <a href="${esc(p.source2)}">Wikipedia<span class="visually-hidden">,</span> <span class="visually-hidden">${esc(p.shows)}</span></a>` : ""}</td>`
   : '<td colspan="3">Credit to be added (source being checked)</td>'}</tr>`).join("\n")}
           </tbody>
         </table>
@@ -687,7 +705,7 @@ for (const [file, html] of Object.entries(pages)) fs.writeFileSync(path.join(ROO
 // ---------- translated versions (Italian, German) ----------
 // Every visible text and every alt / aria-label / placeholder / title / meta text is looked up in
 // src/i18n/pages.<lang>.json. The build stops if a text has no translation, so no page is left half in English.
-const KEEP = new Set(["Livigno", "WCAG 2.1", "WCAG 2.2", "EN", "IT", "DE", "English", "Italiano", "Deutsch", "APT Livigno", "Carosello 3000", "Mottolino",
+const KEEP = new Set(["Livigno", "WCAG 2.1", "WCAG 2.2", "livigno.eu", "Wikipedia", "WIKIMEDIA COMMONS.", "EN", "IT", "DE", "English", "Italiano", "Deutsch", "APT Livigno", "Carosello 3000", "Mottolino",
   "Pizzoccheri", "Sciatt", "Bresaola", "Lago di Livigno", "Dmitrii Filatov", "Unsplash License", "≈ 115 km",
   "Livigno. In:", "Wikipedia: the free encyclopedia", "APT LIVIGNO.", "Winter Olympic Games Milano Cortina 2026", "OPEN-METEO.", "Free Weather API",
   "OPENSTREETMAP CONTRIBUTORS.", "OpenStreetMap", "GOOGLE.", "Material Design 3", "website", "#1f5f8b", "width=device-width, initial-scale=1",

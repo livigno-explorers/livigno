@@ -350,10 +350,20 @@
   "If something does not work for you, please tell us through the": "Se qualcosa non funziona per te, scrivici tramite il",
   "contact form": "modulo di contatto",
   ". This statement was written on 26 November 2026.": ". Questa dichiarazione è stata scritta il 26 novembre 2026.",
-  "Photos are used under their free licences (for example Creative Commons) and credited below. The icons were drawn by the authors; the logo is an SVG drawing made for this project.": "Le foto sono usate secondo le loro licenze libere (per esempio Creative Commons) e citate qui sotto. Le icone sono state disegnate dagli autori; il logo è un disegno SVG creato per questo progetto.",
   "How the Livigno student website was made accessible: WCAG 2.2 level AA target, WAI-ARIA, tests with W3C validators, axe and pa11y, and known limitations.": "Come abbiamo reso accessibile il sito studentesco su Livigno: obiettivo WCAG 2.2 livello AA, WAI-ARIA, test con i validatori W3C, axe e pa11y, e limiti noti.",
   "The course asks for WCAG 2.2 level AA. The website aims to meet": "Il corso richiede le WCAG 2.2 livello AA. Il sito mira a rispettare le",
   "Text contrast of at least 7:1 (WCAG level AAA for contrast), also for text on photos.": "Contrasto del testo di almeno 7:1 (livello AAA delle WCAG per il contrasto), anche per il testo sulle foto.",
   "At least 7:1 (large text at least 4.5:1)": "Almeno 7:1 (testo grande almeno 4,5:1)",
-  "axe-core enhanced contrast (WCAG 1.4.6, level AAA)": "axe-core contrasto migliorato (WCAG 1.4.6, livello AAA)"
+  "axe-core enhanced contrast (WCAG 1.4.6, level AAA)": "axe-core contrasto migliorato (WCAG 1.4.6, livello AAA)",
+  "Weather in Livigno now:": "Meteo a Livigno ora:",
+  "Weather in Livigno now": "Meteo a Livigno ora",
+  "Sky": "Cielo",
+  "Live data from the Open-Meteo weather API for the Livigno valley. In the mountains the weather changes fast – check the forecast before a long hike.": "Dati in tempo reale dall'API meteo Open-Meteo per la valle di Livigno. In montagna il tempo cambia in fretta: controlla le previsioni prima di un'escursione lunga.",
+  "The hiking photo is used under the Unsplash licence. The other photos were found with Google Images and come from the official Livigno website (livigno.eu, APT Livigno) and from Wikipedia / Wikimedia Commons; for some of them the photographer is not named. They are © their owners and are used here only for this non-commercial student project. The icons were drawn by the authors; the logo is an SVG drawing made for this project.": "La foto dell'escursionismo è usata con la licenza Unsplash. Le altre foto sono state trovate con Google Immagini e provengono dal sito ufficiale di Livigno (livigno.eu, APT Livigno) e da Wikipedia / Wikimedia Commons; per alcune il fotografo non è indicato. Sono © dei rispettivi proprietari e sono usate qui solo per questo progetto studentesco senza scopo di lucro. Le icone sono state disegnate dagli autori; il logo è un disegno SVG creato per questo progetto.",
+  "livigno.eu (APT Livigno) or Wikipedia / Wikimedia Commons": "livigno.eu (APT Livigno) o Wikipedia / Wikimedia Commons",
+  "© the owners – used only for this student project": "© dei proprietari – usata solo per questo progetto studentesco",
+  "Skiing in Livigno": "Sciare a Livigno",
+  "Category: Livigno": "Categoria: Livigno",
+  "[online]. [cit. 2026-12-08]. Available from:": "[online]. [cit. 2026-12-08]. Disponibile da:",
+  "[online]. San Francisco (CA): Wikimedia Foundation [cit. 2026-12-08]. Available from:": "[online]. San Francisco (CA): Wikimedia Foundation [cit. 2026-12-08]. Disponibile da:"
 }

@@ -60,7 +60,7 @@ segmented("[data-season-switch]", "season", {
   // Change the big photo and put the chosen season's activities first.
   const hero = document.querySelector("[data-season-hero]");
   if (hero) {
-    hero.srcset = `img/photos/hero-${season}-480.webp 480w, img/photos/hero-${season}-680.webp 680w, img/photos/hero-${season}-760.webp 760w, img/photos/hero-${season}-960.webp 960w`;
+    hero.srcset = `img/photos/hero-${season}-480.webp 480w, img/photos/hero-${season}-560.webp 560w, img/photos/hero-${season}-680.webp 680w, img/photos/hero-${season}-760.webp 760w, img/photos/hero-${season}-960.webp 960w`;
     hero.src = `img/photos/hero-${season}-960.webp`;
     hero.alt = season === "winter" ? t("Livigno valley covered in snow") : t("Green Livigno valley with the lake and mountains in summer");
   }
@@ -73,3 +73,9 @@ segmented("[data-sport-switch]", "sport", {
   board: t("Snowboard: a snow park with jumps and rails, plus wide slopes."),
   xc: t("Cross-country: prepared tracks along the flat valley floor."),
 });
+
+// Live weather (header icon on every page + weather boxes): loaded after the page has finished loading,
+// so it never slows down the first paint of the page (Lighthouse LCP).
+const loadWeather = () => import("./weather.js");
+if (document.readyState === "complete") loadWeather();
+else addEventListener("load", loadWeather, { once: true });

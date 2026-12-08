@@ -28,7 +28,7 @@
   <header>
     <p class="notice" role="note">Student project – for teaching purposes only · CZU Prague · not an official website of Livigno</p>
     <div class="app-bar">
-      <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40">Livigno</a>
+      <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40"><span class="brand-text">Livigno</span></a>
       <nav class="main-nav" aria-label="Main">
       <ul>
         <li><a href="index.html" aria-current="page"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></span><span class="short">Home</span><span class="full">Home</span></a></li>
@@ -39,6 +39,7 @@
       </ul>
     </nav>
       <span class="spacer"></span>
+      <a class="weather-chip" href="winter.html#snow-title" data-weather-chip hidden><span class="wx-icon" data-wx-icon></span><span class="visually-hidden">Weather in Livigno now: </span><span data-wx-temp></span><span class="visually-hidden" data-wx-sky></span></a>
       <form class="search js-only" role="search" aria-label="Quick search" action="summer.html" method="get">
         <label class="visually-hidden" for="site-search">Search trails</label>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
@@ -52,7 +53,7 @@
 
   <main id="main" tabindex="-1">
     <section class="photo-hero photo-hero-big" aria-labelledby="page-title">
-      <img data-season-hero src="img/photos/hero-summer-960.webp" srcset="img/photos/hero-summer-480.webp 480w, img/photos/hero-summer-680.webp 680w, img/photos/hero-summer-760.webp 760w, img/photos/hero-summer-960.webp 960w" sizes="100vw" alt="Green Livigno valley with the lake and mountains in summer" width="1600" height="900" fetchpriority="high" decoding="async">
+      <img data-season-hero src="img/photos/hero-summer-960.webp" srcset="img/photos/hero-summer-480.webp 480w, img/photos/hero-summer-560.webp 560w, img/photos/hero-summer-680.webp 680w, img/photos/hero-summer-760.webp 760w, img/photos/hero-summer-960.webp 960w" sizes="100vw" alt="Green Livigno valley with the lake and mountains in summer" width="1600" height="900" fetchpriority="high" decoding="async">
       <div class="hero-inner">
         <p class="eyebrow">Italian Alps · 1,816 m</p>
         <h1 id="page-title">Livigno – mountain adventure all year round</h1>
@@ -91,7 +92,7 @@
       <div class="grid grid-3" data-season-grid>
 
         <article class="tile" data-season-card="summer">
-          <div class="tile-media"><img src="img/photos/hiking-800.webp" srcset="img/photos/hiking-480.webp 480w, img/photos/hiking-680.webp 680w, img/photos/hiking-760.webp 760w, img/photos/hiking-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Hiking path through green alpine meadows" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Hiking</h3></div>
+          <div class="tile-media"><img src="img/photos/hiking-800.webp" srcset="img/photos/hiking-480.webp 480w, img/photos/hiking-560.webp 560w, img/photos/hiking-680.webp 680w, img/photos/hiking-760.webp 760w, img/photos/hiking-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Hiking path through green alpine meadows" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Hiking</h3></div>
           <div class="tile-body">
             <p class="tagline">From lake walks to high passes</p>
             <p>Easy walks along the valley and longer routes to the peaks.</p>
@@ -100,7 +101,7 @@
         </article>
 
         <article class="tile" data-season-card="summer">
-          <div class="tile-media"><img src="img/photos/road-cycling-800.webp" srcset="img/photos/road-cycling-480.webp 480w, img/photos/road-cycling-680.webp 680w, img/photos/road-cycling-760.webp 760w, img/photos/road-cycling-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Road climbing to a mountain pass" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Road cycling</h3></div>
+          <div class="tile-media"><img src="img/photos/road-cycling-800.webp" srcset="img/photos/road-cycling-480.webp 480w, img/photos/road-cycling-560.webp 560w, img/photos/road-cycling-680.webp 680w, img/photos/road-cycling-760.webp 760w, img/photos/road-cycling-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Road climbing to a mountain pass" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Road cycling</h3></div>
           <div class="tile-body">
             <p class="tagline">Climb the famous passes</p>
             <p>Mountain roads and a flat cycle path along the valley floor.</p>
@@ -109,7 +110,7 @@
         </article>
 
         <article class="tile" data-season-card="summer">
-          <div class="tile-media"><img src="img/photos/mtb-800.webp" srcset="img/photos/mtb-480.webp 480w, img/photos/mtb-680.webp 680w, img/photos/mtb-760.webp 760w, img/photos/mtb-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Mountain biker on a trail" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Mountain bike</h3></div>
+          <div class="tile-media"><img src="img/photos/mtb-800.webp" srcset="img/photos/mtb-480.webp 480w, img/photos/mtb-560.webp 560w, img/photos/mtb-680.webp 680w, img/photos/mtb-760.webp 760w, img/photos/mtb-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Mountain biker on a trail" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Mountain bike</h3></div>
           <div class="tile-body">
             <p class="tagline">Flow trails and a bike park</p>
             <p>Trails for every level, from family routes to downhill lines.</p>
@@ -118,7 +119,7 @@
         </article>
 
         <article class="tile" data-season-card="winter">
-          <div class="tile-media"><img src="img/photos/ski-800.webp" srcset="img/photos/ski-480.webp 480w, img/photos/ski-680.webp 680w, img/photos/ski-760.webp 760w, img/photos/ski-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Skier on a snowy slope" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Skiing</h3></div>
+          <div class="tile-media"><img src="img/photos/ski-800.webp" srcset="img/photos/ski-480.webp 480w, img/photos/ski-560.webp 560w, img/photos/ski-680.webp 680w, img/photos/ski-760.webp 760w, img/photos/ski-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Skier on a snowy slope" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Skiing</h3></div>
           <div class="tile-body">
             <p class="tagline">Two ski areas, one valley</p>
             <p>Wide slopes for beginners and experts on both sides of the valley.</p>
@@ -127,7 +128,7 @@
         </article>
 
         <article class="tile" data-season-card="winter">
-          <div class="tile-media"><img src="img/photos/snowpark-800.webp" srcset="img/photos/snowpark-480.webp 480w, img/photos/snowpark-680.webp 680w, img/photos/snowpark-760.webp 760w, img/photos/snowpark-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Snowboarder in a snow park" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Snowboard &amp; snow park</h3></div>
+          <div class="tile-media"><img src="img/photos/snowpark-800.webp" srcset="img/photos/snowpark-480.webp 480w, img/photos/snowpark-560.webp 560w, img/photos/snowpark-680.webp 680w, img/photos/snowpark-760.webp 760w, img/photos/snowpark-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Snowboarder in a snow park" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Snowboard &amp; snow park</h3></div>
           <div class="tile-body">
             <p class="tagline">Where the Olympics jumped</p>
             <p>Jumps, rails and lines in the Livigno snow parks.</p>
@@ -136,7 +137,7 @@
         </article>
 
         <article class="tile">
-          <div class="tile-media"><img src="img/photos/pizzoccheri-800.webp" srcset="img/photos/pizzoccheri-480.webp 480w, img/photos/pizzoccheri-680.webp 680w, img/photos/pizzoccheri-760.webp 760w, img/photos/pizzoccheri-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Plate of pizzoccheri buckwheat pasta" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Food &amp; local</h3></div>
+          <div class="tile-media"><img src="img/photos/pizzoccheri-800.webp" srcset="img/photos/pizzoccheri-480.webp 480w, img/photos/pizzoccheri-560.webp 560w, img/photos/pizzoccheri-680.webp 680w, img/photos/pizzoccheri-760.webp 760w, img/photos/pizzoccheri-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Plate of pizzoccheri buckwheat pasta" width="1200" height="800" loading="lazy" decoding="async"><h3 class="tile-label">Food &amp; local</h3></div>
           <div class="tile-body">
             <p class="tagline">Taste the Valtellina</p>
             <p>Buckwheat pasta, mountain cheese and duty-free shopping.</p>
@@ -147,7 +148,7 @@
     </section>
 
     <section class="band" aria-labelledby="life-title">
-      <img src="img/photos/village-800.webp" srcset="img/photos/village-480.webp 480w, img/photos/village-680.webp 680w, img/photos/village-760.webp 760w, img/photos/village-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Houses of Livigno village below the mountains" width="1200" height="800" loading="lazy" decoding="async">
+      <img src="img/photos/village-800.webp" srcset="img/photos/village-480.webp 480w, img/photos/village-560.webp 560w, img/photos/village-680.webp 680w, img/photos/village-760.webp 760w, img/photos/village-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Houses of Livigno village below the mountains" width="1200" height="800" loading="lazy" decoding="async">
       <div class="band-text">
         <p class="eyebrow">Livigno lifestyle</p>
         <h2 id="life-title">More than sport</h2>
@@ -196,7 +197,7 @@
     </section>
 
     <section class="travel" aria-labelledby="travel-title">
-      <img src="img/photos/lake-800.webp" srcset="img/photos/lake-480.webp 480w, img/photos/lake-680.webp 680w, img/photos/lake-760.webp 760w, img/photos/lake-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="" width="1200" height="800" loading="lazy" decoding="async">
+      <img src="img/photos/lake-800.webp" srcset="img/photos/lake-480.webp 480w, img/photos/lake-560.webp 560w, img/photos/lake-680.webp 680w, img/photos/lake-760.webp 760w, img/photos/lake-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="" width="1200" height="800" loading="lazy" decoding="async">
       <div class="travel-text">
         <h2 id="travel-title">How to get to Livigno</h2>
         <ul class="travel-modes">

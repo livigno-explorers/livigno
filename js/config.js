@@ -19,5 +19,5 @@ export const THIRD_PARTY = {
   // Open-Meteo: free weather API, no key needed. Livigno ≈ 46.538 N, 10.135 E.
   weather:
     "https://api.open-meteo.com/v1/forecast?latitude=46.538&longitude=10.135" +
-    "&current=temperature_2m,snowfall,snow_depth,wind_speed_10m&timezone=Europe%2FRome",
+    "&current=temperature_2m,weather_code,snowfall,snow_depth,wind_speed_10m&timezone=Europe%2FRome",
 };

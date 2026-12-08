@@ -27,7 +27,7 @@
   <header>
     <p class="notice" role="note">Studentenprojekt – nur für Lehrzwecke · CZU Prag · keine offizielle Website von Livigno</p>
     <div class="app-bar">
-      <a class="brand" href="index-de.html"><img src="img/logo.svg" alt="" width="40" height="40">Livigno</a>
+      <a class="brand" href="index-de.html"><img src="img/logo.svg" alt="" width="40" height="40"><span class="brand-text">Livigno</span></a>
       <nav class="main-nav" aria-label="Hauptmenü">
       <ul>
         <li><a href="index-de.html"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></span><span class="short">Start</span><span class="full">Start</span></a></li>
@@ -38,6 +38,7 @@
       </ul>
     </nav>
       <span class="spacer"></span>
+      <a class="weather-chip" href="winter-de.html#snow-title" data-weather-chip hidden><span class="wx-icon" data-wx-icon></span><span class="visually-hidden">Wetter in Livigno jetzt: </span><span data-wx-temp></span><span class="visually-hidden" data-wx-sky></span></a>
       <form class="search js-only" role="search" aria-label="Schnellsuche" action="summer-de.html" method="get">
         <label class="visually-hidden" for="site-search">Touren suchen</label>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
@@ -51,7 +52,7 @@
 
   <main id="main" tabindex="-1">
     <section class="photo-hero" aria-labelledby="page-title">
-      <img src="img/photos/pizzoccheri-800.webp" srcset="img/photos/pizzoccheri-480.webp 480w, img/photos/pizzoccheri-680.webp 680w, img/photos/pizzoccheri-760.webp 760w, img/photos/pizzoccheri-800.webp 800w" sizes="100vw" alt="Teller mit Pizzoccheri, Buchweizennudeln mit Käse" width="1600" height="900" fetchpriority="high" decoding="async">
+      <img src="img/photos/pizzoccheri-800.webp" srcset="img/photos/pizzoccheri-480.webp 480w, img/photos/pizzoccheri-560.webp 560w, img/photos/pizzoccheri-680.webp 680w, img/photos/pizzoccheri-760.webp 760w, img/photos/pizzoccheri-800.webp 800w" sizes="100vw" alt="Teller mit Pizzoccheri, Buchweizennudeln mit Käse" width="1600" height="900" fetchpriority="high" decoding="async">
       <div class="hero-inner">
         <p class="eyebrow">Essen &amp; Regionales</p>
         <h1 id="page-title">Essen und regionale Produkte</h1>
@@ -73,7 +74,7 @@
         <div class="grid grid-3">
 
         <article class="card card-outlined">
-          <img src="img/photos/pizzoccheri-800.webp" srcset="img/photos/pizzoccheri-480.webp 480w, img/photos/pizzoccheri-680.webp 680w, img/photos/pizzoccheri-760.webp 760w, img/photos/pizzoccheri-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Teller mit Pizzoccheri aus Buchweizen" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/pizzoccheri-800.webp" srcset="img/photos/pizzoccheri-480.webp 480w, img/photos/pizzoccheri-560.webp 560w, img/photos/pizzoccheri-680.webp 680w, img/photos/pizzoccheri-760.webp 760w, img/photos/pizzoccheri-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Teller mit Pizzoccheri aus Buchweizen" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body">
             <h3>Pizzoccheri</h3>
             <p class="meta">Buchweizennudeln · Veltlin</p>
@@ -83,7 +84,7 @@
         </article>
 
         <article class="card card-outlined">
-          <img src="img/photos/sciatt-730.webp" srcset="img/photos/sciatt-480.webp 480w, img/photos/sciatt-680.webp 680w, img/photos/sciatt-730.webp 730w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Runde goldene Käsekrapfen" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/sciatt-730.webp" srcset="img/photos/sciatt-480.webp 480w, img/photos/sciatt-560.webp 560w, img/photos/sciatt-680.webp 680w, img/photos/sciatt-730.webp 730w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Runde goldene Käsekrapfen" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body">
             <h3>Sciatt</h3>
             <p class="meta">Käsekrapfen</p>
@@ -93,7 +94,7 @@
         </article>
 
         <article class="card card-outlined">
-          <img src="img/photos/bresaola-390.webp" srcset="img/photos/bresaola-390.webp 390w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Teller mit dünnen Scheiben luftgetrockneten Fleisches" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/bresaola-390.webp" srcset="img/photos/bresaola-390.webp 390w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Teller mit dünnen Scheiben luftgetrockneten Fleisches" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body">
             <h3>Bresaola</h3>
             <p class="meta">Luftgetrocknetes Rindfleisch</p>
@@ -124,9 +125,9 @@
     <section aria-labelledby="producers-title">
       <h2 id="producers-title">Regionale Erzeuger</h2>
       <ul class="list">
-        <li><img class="lead-img" src="img/photos/cheese-800.webp" srcset="img/photos/cheese-480.webp 480w, img/photos/cheese-680.webp 680w, img/photos/cheese-760.webp 760w, img/photos/cheese-800.webp 800w" sizes="56px" alt="" width="112" height="112" loading="lazy" decoding="async"><div class="text"><p class="title">Molkerei</p><p class="support">Frische Milch, Bergkäse und Joghurt aus dem Tal.</p></div></li>
-        <li><img class="lead-img" src="img/photos/hiking-800.webp" srcset="img/photos/hiking-480.webp 480w, img/photos/hiking-680.webp 680w, img/photos/hiking-760.webp 760w, img/photos/hiking-800.webp 800w" sizes="56px" alt="" width="112" height="112" loading="lazy" decoding="async"><div class="text"><p class="title">Honig und Bergkräuter</p><p class="support">Produkte der hohen Almwiesen.</p></div></li>
-        <li><img class="lead-img" src="img/photos/bakery-737.webp" srcset="img/photos/bakery-480.webp 480w, img/photos/bakery-680.webp 680w, img/photos/bakery-737.webp 737w" sizes="56px" alt="" width="112" height="112" loading="lazy" decoding="async"><div class="text"><p class="title">Bäckerei</p><p class="support">Brot und Süßes aus Buchweizen und Roggen.</p></div></li>
+        <li><img class="lead-img" src="img/photos/cheese-800.webp" srcset="img/photos/cheese-480.webp 480w, img/photos/cheese-560.webp 560w, img/photos/cheese-680.webp 680w, img/photos/cheese-760.webp 760w, img/photos/cheese-800.webp 800w" sizes="56px" alt="" width="112" height="112" loading="lazy" decoding="async"><div class="text"><p class="title">Molkerei</p><p class="support">Frische Milch, Bergkäse und Joghurt aus dem Tal.</p></div></li>
+        <li><img class="lead-img" src="img/photos/hiking-800.webp" srcset="img/photos/hiking-480.webp 480w, img/photos/hiking-560.webp 560w, img/photos/hiking-680.webp 680w, img/photos/hiking-760.webp 760w, img/photos/hiking-800.webp 800w" sizes="56px" alt="" width="112" height="112" loading="lazy" decoding="async"><div class="text"><p class="title">Honig und Bergkräuter</p><p class="support">Produkte der hohen Almwiesen.</p></div></li>
+        <li><img class="lead-img" src="img/photos/bakery-737.webp" srcset="img/photos/bakery-480.webp 480w, img/photos/bakery-560.webp 560w, img/photos/bakery-680.webp 680w, img/photos/bakery-737.webp 737w" sizes="56px" alt="" width="112" height="112" loading="lazy" decoding="async"><div class="text"><p class="title">Bäckerei</p><p class="support">Brot und Süßes aus Buchweizen und Roggen.</p></div></li>
       </ul>
     </section>
     </div>

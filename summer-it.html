@@ -28,7 +28,7 @@
   <header>
     <p class="notice" role="note">Progetto studentesco – solo a scopo didattico · CZU Praga · non è un sito ufficiale di Livigno</p>
     <div class="app-bar">
-      <a class="brand" href="index-it.html"><img src="img/logo.svg" alt="" width="40" height="40">Livigno</a>
+      <a class="brand" href="index-it.html"><img src="img/logo.svg" alt="" width="40" height="40"><span class="brand-text">Livigno</span></a>
       <nav class="main-nav" aria-label="Principale">
       <ul>
         <li><a href="index-it.html"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></span><span class="short">Home</span><span class="full">Home</span></a></li>
@@ -39,6 +39,7 @@
       </ul>
     </nav>
       <span class="spacer"></span>
+      <a class="weather-chip" href="winter-it.html#snow-title" data-weather-chip hidden><span class="wx-icon" data-wx-icon></span><span class="visually-hidden">Meteo a Livigno ora: </span><span data-wx-temp></span><span class="visually-hidden" data-wx-sky></span></a>
       <form class="search js-only" role="search" aria-label="Ricerca rapida" action="summer-it.html" method="get">
         <label class="visually-hidden" for="site-search">Cerca percorsi</label>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
@@ -52,7 +53,7 @@
 
   <main id="main" tabindex="-1">
     <section class="photo-hero" aria-labelledby="page-title">
-      <img src="img/photos/lake-800.webp" srcset="img/photos/lake-480.webp 480w, img/photos/lake-680.webp 680w, img/photos/lake-760.webp 760w, img/photos/lake-800.webp 800w" sizes="100vw" alt="Il Lago di Livigno in una verde valle ai piedi delle montagne" width="1600" height="900" fetchpriority="high" decoding="async">
+      <img src="img/photos/lake-800.webp" srcset="img/photos/lake-480.webp 480w, img/photos/lake-560.webp 560w, img/photos/lake-680.webp 680w, img/photos/lake-760.webp 760w, img/photos/lake-800.webp 800w" sizes="100vw" alt="Il Lago di Livigno in una verde valle ai piedi delle montagne" width="1600" height="900" fetchpriority="high" decoding="async">
       <div class="hero-inner">
         <p class="eyebrow">Estate</p>
         <h1 id="page-title">Estate a Livigno</h1>
@@ -61,6 +62,20 @@
     </section>
     <div class="page">
 
+
+    <section aria-labelledby="summer-weather-title">
+      <h2 id="summer-weather-title">Meteo a Livigno ora</h2>
+      <div class="fact weather weather-wide" data-weather>
+        <dl>
+          <dt>Cielo</dt><dd class="wx-sky" data-w="sky">–</dd>
+          <dt>Temperatura</dt><dd data-w="temperature">–</dd>
+          <dt>Vento</dt><dd data-w="wind">–</dd>
+        </dl>
+        <p class="small" role="status" aria-live="polite" data-w="updated"><span class="js-only">Caricamento dati in tempo reale…</span></p>
+        <noscript><p class="small">Il meteo in tempo reale richiede JavaScript. Vedi la <a href="https://open-meteo.com/en/docs#latitude=46.538&amp;longitude=10.135">previsione Open-Meteo per Livigno</a>.</p></noscript>
+      </div>
+      <p class="small">Dati in tempo reale dall'API meteo Open-Meteo per la valle di Livigno. In montagna il tempo cambia in fretta: controlla le previsioni prima di un'escursione lunga.</p>
+    </section>
 
     <section aria-labelledby="trails-title">
       <h2 id="trails-title">Percorsi</h2>
@@ -85,27 +100,27 @@
       <p class="status" role="status" aria-live="polite" data-trail-status>6 percorsi.</p>
       <div class="grid grid-3" data-trail-list>
         <article class="card card-outlined">
-          <img src="img/photos/lake-800.webp" srcset="img/photos/lake-480.webp 480w, img/photos/lake-680.webp 680w, img/photos/lake-760.webp 760w, img/photos/lake-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Lago ai piedi di verdi montagne" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/lake-800.webp" srcset="img/photos/lake-480.webp 480w, img/photos/lake-560.webp 560w, img/photos/lake-680.webp 680w, img/photos/lake-760.webp 760w, img/photos/lake-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Lago ai piedi di verdi montagne" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>Giro del Lago del Gallo</h3><p class="meta">Escursionismo · facile</p><p>Una passeggiata vicino al lago in fondo alla valle.</p></div>
         </article>
         <article class="card card-outlined">
-          <img src="img/photos/hiking-800.webp" srcset="img/photos/hiking-480.webp 480w, img/photos/hiking-680.webp 680w, img/photos/hiking-760.webp 760w, img/photos/hiking-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Tranquilla valle laterale con prati" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/hiking-800.webp" srcset="img/photos/hiking-480.webp 480w, img/photos/hiking-560.webp 560w, img/photos/hiking-680.webp 680w, img/photos/hiking-760.webp 760w, img/photos/hiking-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Tranquilla valle laterale con prati" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>Passeggiata in Valle Federia</h3><p class="meta">Escursionismo · facile</p><p>Una tranquilla valle laterale con prati e vecchie baite.</p></div>
         </article>
         <article class="card card-outlined">
-          <img src="img/photos/village-800.webp" srcset="img/photos/village-480.webp 480w, img/photos/village-680.webp 680w, img/photos/village-760.webp 760w, img/photos/village-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Sentiero sopra il paese" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/village-800.webp" srcset="img/photos/village-480.webp 480w, img/photos/village-560.webp 560w, img/photos/village-680.webp 680w, img/photos/village-760.webp 760w, img/photos/village-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Sentiero sopra il paese" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>Sentiero degli alpeggi</h3><p class="meta">Escursionismo · media</p><p>Una camminata più lunga con vista sul paese.</p></div>
         </article>
         <article class="card card-outlined">
-          <img src="img/photos/road-cycling-800.webp" srcset="img/photos/road-cycling-480.webp 480w, img/photos/road-cycling-680.webp 680w, img/photos/road-cycling-760.webp 760w, img/photos/road-cycling-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Strada che sale verso un passo di montagna" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/road-cycling-800.webp" srcset="img/photos/road-cycling-480.webp 480w, img/photos/road-cycling-560.webp 560w, img/photos/road-cycling-680.webp 680w, img/photos/road-cycling-760.webp 760w, img/photos/road-cycling-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Strada che sale verso un passo di montagna" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>Percorso del Passo d'Eira</h3><p class="meta">Ciclismo · media</p><p>Una salita su strada fino al passo sopra Livigno.</p></div>
         </article>
         <article class="card card-outlined">
-          <img src="img/photos/road-cycling-800.webp" srcset="img/photos/road-cycling-480.webp 480w, img/photos/road-cycling-680.webp 680w, img/photos/road-cycling-760.webp 760w, img/photos/road-cycling-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Percorso pianeggiante lungo la valle" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/road-cycling-800.webp" srcset="img/photos/road-cycling-480.webp 480w, img/photos/road-cycling-560.webp 560w, img/photos/road-cycling-680.webp 680w, img/photos/road-cycling-760.webp 760w, img/photos/road-cycling-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Percorso pianeggiante lungo la valle" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>Ciclabile della valle</h3><p class="meta">Ciclismo · facile</p><p>Un giro pianeggiante lungo il fondovalle.</p></div>
         </article>
         <article class="card card-outlined">
-          <img src="img/photos/mtb-800.webp" srcset="img/photos/mtb-480.webp 480w, img/photos/mtb-680.webp 680w, img/photos/mtb-760.webp 760w, img/photos/mtb-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" alt="Percorso di mountain bike su un pendio ripido" width="1200" height="800" loading="lazy" decoding="async">
+          <img src="img/photos/mtb-800.webp" srcset="img/photos/mtb-480.webp 480w, img/photos/mtb-560.webp 560w, img/photos/mtb-680.webp 680w, img/photos/mtb-760.webp 760w, img/photos/mtb-800.webp 800w" sizes="(min-width: 840px) 400px, (min-width: 600px) 45vw, calc((100vw - 32px) * 0.8)" alt="Percorso di mountain bike su un pendio ripido" width="1200" height="800" loading="lazy" decoding="async">
           <div class="card-body"><h3>Bike park Mottolino</h3><p class="meta">Mountain bike · difficile</p><p>Percorsi downhill e flow per ciclisti esperti.</p></div>
         </article>
       </div>

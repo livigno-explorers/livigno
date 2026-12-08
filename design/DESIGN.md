@@ -96,6 +96,13 @@ Touch targets are at least 24 × 24 px (WCAG 2.5.8); main buttons and menu items
   The pages were checked at 320, 360, 768, 1280 and 1440 px.
 - Grid for page sections and card grids; Flexbox for the app bar, navigation, chips, buttons and lists.
 
+## Weather chip (header)
+
+Small chip in the header of every page: weather icon (SVG, primary colour) + temperature in on-surface text (15.7:1).
+Full chip from 1400 px and below 840 px; icon only between 1024 and 1399 px; hidden between 840 and 1023 px, where the
+top tabs need the room. Below 420 px the logo stands alone (the name "Livigno" stays for screen readers) so the chip fits.
+The chip's accessible name is the full sentence, e.g. "Weather in Livigno now: −3 °C, Snow". It links to the Winter weather box.
+
 ## Motion
 
 Small transitions only (tile photo zoom on hover, 0.4 s). All of them are switched off with
@@ -103,6 +110,6 @@ Small transitions only (tile photo zoom on hover, 0.4 s). All of them are switch
 
 ## Images
 
-Photos are WebP in up to four widths with `srcset` + `sizes`, `width` and `height` set, `loading="lazy"` below the fold
+Photos are WebP in up to five widths with `srcset` + `sizes`, `width` and `height` set, `loading="lazy"` below the fold
 and `fetchpriority="high"` on the main photo. Source JPGs are kept in `design/source/`; `design/make-images.py`
 creates the WebP files. Logo, favicon, icons and placeholder drawings are SVG.
