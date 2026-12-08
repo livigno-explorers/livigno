@@ -5,25 +5,25 @@
 :root {
   /* Colour roles: baby blue (primary), light green (secondary), grey (neutral).
      Light tints are used for backgrounds; text always uses the dark tones (WCAG AA contrast). */
-  --md-primary: #1f5f8b;              /* deep sky blue: buttons, links (6.9:1 on white) */
+  --md-primary: #174a6e;              /* deep sky blue: buttons, links (9.4:1 on white – WCAG AAA) */
   --md-on-primary: #ffffff;
   --md-primary-container: #cfe9fb;    /* baby blue */
   --md-on-primary-container: #0b2f47;
   --baby-blue-soft: #f3f9fe;
-  --md-secondary: #2f6b35;            /* dark green for green text (6.4:1 on white) */
+  --md-secondary: #22502a;            /* dark green for green text (9.3:1 on white – AAA) */
   --md-secondary-container: #d6f0d1;  /* light green */
   --md-on-secondary-container: #173d1c;
   --green-soft: #eef8ec;
   --md-tertiary: #5a6b78;
-  --md-surface: #dcedf9;              /* baby blue page background */
-  --md-surface-container-low: #e8f3fb;
-  --md-surface-container: #d2e6f4;
-  --md-surface-container-high: #c9e1f2;
+  --md-surface: #f6f8fa;              /* plain light page background */
+  --md-surface-container-low: #eef3f7;
+  --md-surface-container: #e6eef4;
+  --md-surface-container-high: #dde8f0;
   --md-on-surface: #1e2428;
-  --md-on-surface-variant: #4a555d;
+  --md-on-surface-variant: #3d474e;
   --md-outline: #77828a;
   --md-outline-variant: #cbd4da;
-  --md-error: #ba1a1a;
+  --md-error: #8f1212;
   --brand-dark: #33424c;              /* slate grey: footer and photo overlays */
   --on-dark-link: #cfe9fb;
 
@@ -52,15 +52,10 @@ body {
   background: var(--md-surface);
 }
 
-/* Mountain photo behind every page. Text never sits on the photo directly:
-   every content section has a frosted white panel (88 % white keeps WCAG AA contrast over the darkest rock). */
+/* Plain, calm page background (no photo): photos are used only in the banners and cards. */
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1;
   background: var(--md-surface);
-}
-/* The photo is loaded only from tablet width up; on phones the panels cover almost all of it (faster pages). */
-@media (width >= 600px) {
-  body::before { background: var(--md-surface) url("../img/bg-mountains.jpg") center top / cover no-repeat; }
 }
 
 img, svg { display: block; max-width: 100%; height: auto; }
@@ -210,7 +205,7 @@ section { margin-top: 40px; }
 .tile { display: flex; flex-direction: column; background: #fff; border-radius: var(--r-l); overflow: hidden; box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
 .tile-media { position: relative; overflow: hidden; }
 .tile-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .4s ease; }
-.tile-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(0 0 0 / .7)); }
+.tile-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgb(0 0 0 / .55) 55%, rgb(0 0 0 / .85)); }
 .tile:hover .tile-media img { transform: scale(1.04); }
 .tile-label {
   position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 1; margin: 0;
@@ -252,7 +247,7 @@ section { margin-top: 40px; }
 /* travel band */
 .travel { position: relative; display: grid; border-radius: var(--r-xl); overflow: hidden; background: var(--brand-dark); color: #fff; }
 .travel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.travel::after { content: ""; position: absolute; inset: 0; background: rgb(31 95 139 / .82); }
+.travel::after { content: ""; position: absolute; inset: 0; background: rgb(23 74 110 / .92); }
 .travel-text { position: relative; z-index: 1; padding: 40px 24px; text-align: center; }
 .travel-modes { display: flex; justify-content: center; gap: 32px; list-style: none; margin: 16px 0 24px; padding: 0; }
 .travel-modes li { display: grid; justify-items: center; gap: 6px; font-weight: 500; }
@@ -268,7 +263,7 @@ section { margin-top: 40px; }
 }
 .btn svg { width: 18px; height: 18px; fill: currentcolor; }
 .btn-filled { background: var(--md-primary); color: var(--md-on-primary); }
-.btn-filled:hover { background: #24506b; }
+.btn-filled:hover { background: #123a57; }
 .btn-outlined { background: transparent; color: var(--md-primary); border-color: var(--md-outline); }
 .btn-outlined:hover, .btn-text:hover { background: rgb(47 95 125 / .08); }
 .btn-tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
@@ -492,12 +487,12 @@ thead th { font-weight: 500; color: var(--md-on-surface-variant); border-bottom-
 .js [data-tab-hidden] { display: none; }
 .no-js [role="tabpanel"] + [role="tabpanel"] { margin-top: 32px; }
 
-/* ---------- frosted panels on the photo background ---------- */
+/* ---------- white content panels on the plain background ---------- */
 .page > section:not(.stats, .band, .travel, .intro),
 .page > .split > section {
   padding: 24px; border-radius: var(--r-xl);
-  background: rgb(255 255 255 / .88);
-  backdrop-filter: blur(6px);
+  background: #fff;
+  border: 1px solid var(--md-outline-variant);
 }
 .page > .split { gap: var(--gap); }
 .page > section.stats { background: none; }

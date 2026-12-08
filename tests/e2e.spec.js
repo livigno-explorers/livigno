@@ -37,6 +37,12 @@ test.describe("Every page", () => {
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag21a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
       expect(results.violations.map((v) => v.id)).toEqual([]);
     });
+
+    test(`${file}: when axe checks enhanced contrast (WCAG 1.4.6 AAA), then all text is at least 7:1 (large text 4.5:1)`, async ({ page }) => {
+      await page.goto(file);
+      const results = await new AxeBuilder({ page }).withRules(["color-contrast-enhanced"]).analyze();
+      expect(results.violations.flatMap((v) => v.nodes.map((n) => n.target.join(" ")))).toEqual([]);
+    });
   }
 
   test("when a page does not exist, then the 404 page with links is shown", async ({ page }) => {
@@ -125,6 +131,38 @@ test.describe("Plan page", () => {
     await page.locator("label[for=privacy]").click();
     await page.locator("[data-contact-form] button[type=submit]").click();
     await expect(page.locator("[data-form-status]")).toContainText("Thank you, Anna");
+  });
+
+  test("when the contact form is sent, then the data goes to the mock endpoint as JSON", async ({ page }) => {
+    await page.goto("plan.html");
+    await page.locator("#name").fill("Anna");
+    await page.locator("#email").fill("anna@example.com");
+    await page.locator("#message").fill("Is the bike park open in June?");
+    await page.locator("label[for=privacy]").click();
+    const [request] = await Promise.all([
+      page.waitForRequest((r) => r.url().endsWith("/api/contact") && r.method() === "POST"),
+      page.locator("[data-contact-form] button[type=submit]").click(),
+    ]);
+    expect(request.headers()["content-type"]).toContain("application/json");
+    expect(request.postDataJSON()).toMatchObject({ name: "Anna", email: "anna@example.com" });
+  });
+
+  test("when the server answers with an error, then an error message is shown and the text is kept", async ({ page }) => {
+    await page.route("**/api/contact", (route) => route.fulfill({ status: 500, contentType: "application/json", body: "{}" }));
+    await page.goto("plan.html");
+    await page.locator("#name").fill("Anna");
+    await page.locator("#email").fill("anna@example.com");
+    await page.locator("#message").fill("Is the bike park open in June?");
+    await page.locator("label[for=privacy]").click();
+    await page.locator("[data-contact-form] button[type=submit]").click();
+    await expect(page.locator("[data-form-status]")).toContainText("could not be sent");
+    await expect(page.locator("#message")).toHaveValue("Is the bike park open in June?");
+  });
+
+  test("when there are no events in the data, then an empty-state message is shown", async ({ page }) => {
+    await page.route("**/data/events.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
+    await page.goto("plan.html#tab-events");
+    await expect(page.locator("[data-events-status]")).toContainText("No events are planned");
   });
 });
 

@@ -40,11 +40,15 @@ function eventItem(e) {
   return li;
 }
 
+status.textContent = t("Loading events…");
+list.setAttribute("aria-busy", "true");
 try {
   const events = await getJSON(ENDPOINTS.events);
   list.replaceChildren(...events.map(eventItem));
-  status.textContent = t("{n} events.", { n: events.length });
+  status.textContent = events.length ? t("{n} events.", { n: events.length }) : t("No events are planned right now. Please check again later.");
 } catch (error) {
   console.error(error);
   status.textContent = t("The events could not be updated right now, so the saved list is shown.");
+} finally {
+  list.removeAttribute("aria-busy");
 }

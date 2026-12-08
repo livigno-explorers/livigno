@@ -1,0 +1,8 @@
+Mock endpoint test – contact form on plan.html sent from Chromium to node server.mjs (http://localhost:8080), 2026-12-08.
+Last line: invalid data sent with curl → 422 with field errors.
+
+POST http://localhost:8080/api/contact
+Content-Type: application/json
+{"name":"Anna","email":"anna@example.com","message":"Is the bike park open in June?"}
+→ 201 {"ok":true,"id":1796758420418,"received":"2026-12-08T19:33:40.418Z"}
+{"ok":false,"errors":{"name":"required","email":"invalid","message":"too short"}} 422

@@ -5,7 +5,7 @@
   <script>document.documentElement.className = "js";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Barrierefreiheit – Studentenprojekt Livigno</title>
-  <meta name="description" content="Wie wir die studentische Livigno-Website barrierefrei gemacht haben: Ziel WCAG 2.1 Stufe AA, WAI-ARIA, Tests mit W3C-Validatoren, axe und pa11y sowie bekannte Einschränkungen.">
+  <meta name="description" content="Wie wir die studentische Livigno-Website barrierefrei gemacht haben: Ziel WCAG 2.2 Stufe AA, WAI-ARIA, Tests mit W3C-Validatoren, axe und pa11y sowie bekannte Einschränkungen.">
   <meta name="author" content="Magadeline Ndlovu, Sobin Karakkunnummel, Gayathri Devi Shalini Dileep, Monika Tasheva">
   <meta name="theme-color" content="#1f5f8b">
   <link rel="canonical" href="https://livigno-explorers.github.io/livigno/accessibility-de.html">
@@ -15,9 +15,9 @@
   <link rel="alternate" hreflang="x-default" href="https://livigno-explorers.github.io/livigno/accessibility.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Barrierefreiheit – Studentenprojekt Livigno">
-  <meta property="og:description" content="Wie wir die studentische Livigno-Website barrierefrei gemacht haben: Ziel WCAG 2.1 Stufe AA, WAI-ARIA, Tests mit W3C-Validatoren, axe und pa11y sowie bekannte Einschränkungen.">
+  <meta property="og:description" content="Wie wir die studentische Livigno-Website barrierefrei gemacht haben: Ziel WCAG 2.2 Stufe AA, WAI-ARIA, Tests mit W3C-Validatoren, axe und pa11y sowie bekannte Einschränkungen.">
   <meta property="og:url" content="https://livigno-explorers.github.io/livigno/accessibility-de.html">
-  <meta property="og:image" content="https://livigno-explorers.github.io/livigno/img/photos/hero-summer.jpg">
+  <meta property="og:image" content="https://livigno-explorers.github.io/livigno/img/photos/hero-summer-960.webp">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/main.js"></script>
@@ -27,7 +27,7 @@
   <header>
     <p class="notice" role="note">Studentenprojekt – nur für Lehrzwecke · CZU Prag · keine offizielle Website von Livigno</p>
     <div class="app-bar">
-      <a class="brand" href="index-de.html"><img src="img/logo.jpg" alt="" width="40" height="40">Livigno</a>
+      <a class="brand" href="index-de.html"><img src="img/logo.svg" alt="" width="40" height="40">Livigno</a>
       <nav class="main-nav" aria-label="Hauptmenü">
       <ul>
         <li><a href="index-de.html"><span class="ind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg></span><span class="short">Start</span><span class="full">Start</span></a></li>
@@ -59,7 +59,7 @@
 
     <section aria-labelledby="status-title">
       <h2 id="status-title">Stand der Vereinbarkeit</h2>
-      <p>Der Kurs verlangt WCAG 2.1 Stufe A. Wir haben höher gezielt: Die Website soll die <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a> Stufe AA der Web Accessibility Initiative (WAI) des W3C erfüllen. Unsere Tests fanden auf Stufe AA keine Fehler; die bekannten Einschränkungen stehen unten.</p>
+      <p>Der Kurs verlangt WCAG 2.2 Stufe AA. Die Website soll die <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> Stufe AA der Web Accessibility Initiative (WAI) des W3C erfüllen. Unsere Tests fanden auf Stufe AA keine Fehler; die bekannten Einschränkungen stehen unten.</p>
     </section>
 
     <section aria-labelledby="done-title">
@@ -68,7 +68,7 @@
         <li>Semantisches HTML5 mit Landmarks (Kopfbereich, Navigation, Hauptinhalt, Fußbereich), eine h1 pro Seite und keine übersprungenen Überschriftenebenen.</li>
         <li>WAI-ARIA nur dort, wo HTML kein eigenes Element hat: Registerkarten, Umschalt-Buttons, Live-Statusmeldungen und Formularfehler.</li>
         <li>Alles funktioniert mit der Tastatur; der Fokus ist immer sichtbar und nie hinter dem fixierten Menü versteckt.</li>
-        <li>Textkontrast von mindestens 4,5:1, auch für Text auf Fotos.</li>
+        <li>Textkontrast von mindestens 7:1 (WCAG-Stufe AAA für Kontrast), auch für Text auf Fotos.</li>
         <li>Alle Inhalte sind auch mit ausgeschaltetem JavaScript lesbar.</li>
         <li>Die Seiten funktionieren ab 320 px Breite und bei 200 % Zoom ohne seitliches Scrollen.</li>
         <li>Englische, italienische und deutsche Seiten, jeweils mit der richtigen Sprache für Screenreader.</li>
@@ -85,10 +85,11 @@
           <tbody>
             <tr><th scope="row">W3C Nu Html Checker und W3C CSS Validator</th><td>0 Fehler</td></tr>
             <tr><th scope="row">axe-core (WCAG 2.2 AA und Best Practices), jede Seite in 3 Größen</th><td>0 Verstöße</td></tr>
+            <tr><th scope="row">axe-core erhöhter Kontrast (WCAG 1.4.6, Stufe AAA)</th><td>0 Verstöße</td></tr>
             <tr><th scope="row">pa11y mit HTML_CodeSniffer (WCAG 2 AA)</th><td>0 Fehler</td></tr>
             <tr><th scope="row">Lighthouse-Barrierefreiheit</th><td>100</td></tr>
             <tr><th scope="row">Nur Tastatur, geprüft mit automatisierten End-to-End-Tests</th><td>Jedes Bedienelement erreichbar; Fokus immer sichtbar</td></tr>
-            <tr><th scope="row">Kontrast von Text auf Fotos, gemessen auf Screenshots</th><td>Mindestens 4,5:1 (großer Text mindestens 3:1)</td></tr>
+            <tr><th scope="row">Kontrast von Text auf Fotos, gemessen auf Screenshots</th><td>Mindestens 7:1 (großer Text mindestens 4,5:1)</td></tr>
           </tbody>
         </table>
       </div>

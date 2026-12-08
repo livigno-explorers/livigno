@@ -5,6 +5,8 @@ import { t, locale } from "./i18n.js";
 const box = document.querySelector("[data-weather]");
 const out = (name) => box.querySelector(`[data-w="${name}"]`);
 
+out("updated").textContent = t("Loading live weather…");
+box.setAttribute("aria-busy", "true");
 try {
   const { current, current_units: u } = await getJSON(THIRD_PARTY.weather);
   out("temperature").textContent = `${current.temperature_2m} ${u.temperature_2m}`;
@@ -18,3 +20,4 @@ try {
   for (const n of ["temperature", "snow", "snowfall", "wind"]) out(n).textContent = t("not available");
   out("updated").textContent = t("Live data is not available right now. Please check the official webcams.");
 }
+box.removeAttribute("aria-busy");

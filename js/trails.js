@@ -29,7 +29,7 @@ function el(tag, attrs = {}, text) {
 
 function trailCard(t) {
   const card = el("article", { class: "card card-outlined" });
-  card.append(el("img", { src: `img/photos/${t.image}.jpg`, alt: t.alt, width: "1200", height: "800", loading: "lazy", decoding: "async" }));
+  card.append(el("img", { src: `img/photos/${t.image}-800.webp`, srcset: `img/photos/${t.image}-480.webp 480w, img/photos/${t.image}-680.webp 680w, img/photos/${t.image}-760.webp 760w, img/photos/${t.image}-800.webp 800w`, sizes: "(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)", alt: t.alt, width: "1200", height: "800", loading: "lazy", decoding: "async" }));
   const body = el("div", { class: "card-body" });
   body.append(el("h3", {}, t.name), el("p", { class: "meta" }, `${TYPE[t.type]} · ${tr(t.level)}`), el("p", {}, t.text));
   const actions = el("div", { class: "card-actions" });
@@ -112,10 +112,15 @@ document.querySelector("[data-clear-plan]").addEventListener("click", () => { pl
 // The search box in the top bar sends ?q=… to this page.
 search.value = new URLSearchParams(location.search).get("q") || "";
 
+status.textContent = tr("Loading trails…");
+list.setAttribute("aria-busy", "true");
 try {
   trails = await getJSON(ENDPOINTS.trails);
-  render();
+  list.removeAttribute("aria-busy");
+  if (!trails.length) status.textContent = tr("No trails are available right now. Please check again later.");
+  else render();
 } catch (error) {
   console.error(error);
+  list.removeAttribute("aria-busy");
   status.textContent = tr("The trails could not be updated right now, so the saved list is shown. Filters are not available.");
 }

@@ -60,7 +60,8 @@ segmented("[data-season-switch]", "season", {
   // Change the big photo and put the chosen season's activities first.
   const hero = document.querySelector("[data-season-hero]");
   if (hero) {
-    hero.src = `img/photos/hero-${season}.jpg`;
+    hero.srcset = `img/photos/hero-${season}-480.webp 480w, img/photos/hero-${season}-680.webp 680w, img/photos/hero-${season}-760.webp 760w, img/photos/hero-${season}-960.webp 960w`;
+    hero.src = `img/photos/hero-${season}-960.webp`;
     hero.alt = season === "winter" ? t("Livigno valley covered in snow") : t("Green Livigno valley with the lake and mountains in summer");
   }
   const cards = [...document.querySelectorAll(`[data-season-card="${season}"]`)];

@@ -74,7 +74,7 @@ ${LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${SITE}${pageU
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${SITE}img/photos/hero-summer.jpg">
+  <meta property="og:image" content="${SITE}img/photos/hero-summer-960.webp">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 ${extraHead}${scripts.map((s) => `  <script type="module" src="js/${s}"></script>\n`).join("")}</head>
@@ -83,7 +83,7 @@ ${extraHead}${scripts.map((s) => `  <script type="module" src="js/${s}"></script
   <header>
     <p class="notice" role="note">Student project – for teaching purposes only · CZU Prague · not an official website of Livigno</p>
     <div class="app-bar">
-      <a class="brand" href="index.html"><img src="img/logo.jpg" alt="" width="40" height="40">Livigno</a>
+      <a class="brand" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40">Livigno</a>
       ${nav(file)}
       <span class="spacer"></span>
       <form class="search js-only" role="search" aria-label="Quick search" action="summer.html" method="get">
@@ -133,14 +133,20 @@ ${body}
 }
 
 // ---------- shared bits ----------
-// Real photos live in img/photos/<name>.jpg (list + credits: data/photos.json, shown on sources.html).
-const photo = (name, alt, { eager = false, w = 1200, h = 800, cls = "" } = {}) =>
-  `<img${cls ? ` class="${cls}"` : ""} src="img/photos/${name}.jpg" alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+// Photos: optimized WebP files in several widths in img/photos/ (made from design/source/ by design/make-images.py;
+// list + credits: data/photos.json, shown on sources.html). The browser picks the right width with srcset + sizes.
+const WIDTHS = JSON.parse(fs.readFileSync(path.join(ROOT, "img/photos/widths.json"), "utf8"));
+const SIZES = { hero: "100vw", lead: "56px", card: "(min-width: 840px) 400px, (min-width: 600px) 45vw, calc(100vw - 32px)" };
+const photo = (name, alt, { eager = false, w = 1200, h = 800, cls = "", sizes = cls === "lead-img" ? SIZES.lead : SIZES.card } = {}) => {
+  const ws = WIDTHS[name].widths;
+  const srcset = ws.map((x) => `img/photos/${name}-${x}.webp ${x}w`).join(", ");
+  return `<img${cls ? ` class="${cls}"` : ""} src="img/photos/${name}-${ws[ws.length - 1]}.webp" srcset="${srcset}" sizes="${sizes}" alt="${esc(alt)}" width="${w}" height="${h}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+};
 
 // Full-width photo banner with the page title on top (first thing in <main>).
 const banner = ({ image, alt, eyebrow = "", title, lead = "", extra = "", big = false, imgAttrs = "" }) => `
     <section class="photo-hero${big ? " photo-hero-big" : ""}" aria-labelledby="page-title">
-      ${photo(image, alt, { eager: true, w: 1600, h: 900 }).replace("<img", `<img${imgAttrs}`)}
+      ${photo(image, alt, { eager: true, w: 1600, h: 900, sizes: SIZES.hero }).replace("<img", `<img${imgAttrs}`)}
       <div class="hero-inner">
         ${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ""}
         <h1 id="page-title">${title}</h1>
@@ -580,7 +586,7 @@ pages["sources.html"] = layout({
         <li>GOOGLE. <i>Material Design 3</i> [online]. [cit. 2026-11-08]. Available from: <a href="https://m3.material.io/">https://m3.material.io/</a></li>
       </ol>
       <h2>Photo credits</h2>
-      <p>Photos are used under their free licences (for example Creative Commons) and credited below. The icons were drawn by the authors; the logo is cut from the page background photo.</p>
+      <p>Photos are used under their free licences (for example Creative Commons) and credited below. The icons were drawn by the authors; the logo is an SVG drawing made for this project.</p>
       <section class="table-wrap" tabindex="0" aria-label="Photo credits table">
         <table>
           <caption>Photos used on this website</caption>
@@ -600,7 +606,7 @@ ${photos.map((p) => `            <tr><th scope="row">${esc(p.shows)}</th>${p.aut
 pages["accessibility.html"] = layout({
   file: "accessibility.html",
   title: "Accessibility statement – Livigno student project",
-  description: "How the Livigno student website was made accessible: WCAG 2.1 level AA target, WAI-ARIA, tests with W3C validators, axe and pa11y, and known limitations.",
+  description: "How the Livigno student website was made accessible: WCAG 2.2 level AA target, WAI-ARIA, tests with W3C validators, axe and pa11y, and known limitations.",
   scripts: ["main.js"],
   body: `
     <section aria-labelledby="page-title">
@@ -610,7 +616,7 @@ pages["accessibility.html"] = layout({
 
     <section aria-labelledby="status-title">
       <h2 id="status-title">Conformance status</h2>
-      <p>The course asks for WCAG 2.1 level A. We aimed higher: the website aims to meet <a href="https://www.w3.org/TR/WCAG21/">WCAG 2.1</a> level AA of the W3C Web Accessibility Initiative (WAI). Our tests found no errors at level AA; the known limits are listed below.</p>
+      <p>The course asks for WCAG 2.2 level AA. The website aims to meet <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> level AA of the W3C Web Accessibility Initiative (WAI). Our tests found no errors at level AA; the known limits are listed below.</p>
     </section>
 
     <section aria-labelledby="done-title">
@@ -619,7 +625,7 @@ pages["accessibility.html"] = layout({
         <li>Semantic HTML5 with landmarks (header, navigation, main, footer), one h1 per page and no skipped heading levels.</li>
         <li>WAI-ARIA only where HTML has no element of its own: tabs, toggle buttons, live status messages and form errors.</li>
         <li>Everything works with the keyboard; the focus is always visible and never hidden behind the sticky menu.</li>
-        <li>Text contrast of at least 4.5:1, also for text on photos.</li>
+        <li>Text contrast of at least 7:1 (WCAG level AAA for contrast), also for text on photos.</li>
         <li>All content can be read with JavaScript turned off.</li>
         <li>Pages work from 320 px wide and at 200 % zoom without scrolling sideways.</li>
         <li>English, Italian and German pages, each with the correct language set for screen readers.</li>
@@ -636,10 +642,11 @@ pages["accessibility.html"] = layout({
           <tbody>
             <tr><th scope="row">W3C Nu Html Checker and W3C CSS Validator</th><td>0 errors</td></tr>
             <tr><th scope="row">axe-core (WCAG 2.2 AA and best practices), every page in 3 sizes</th><td>0 violations</td></tr>
+            <tr><th scope="row">axe-core enhanced contrast (WCAG 1.4.6, level AAA)</th><td>0 violations</td></tr>
             <tr><th scope="row">pa11y with HTML_CodeSniffer (WCAG 2 AA)</th><td>0 errors</td></tr>
             <tr><th scope="row">Lighthouse accessibility</th><td>100</td></tr>
             <tr><th scope="row">Keyboard only, tested with automated end-to-end tests</th><td>Every control can be reached; focus always visible</td></tr>
-            <tr><th scope="row">Contrast of text on photos, measured on screenshots</th><td>At least 4.5:1 (large text at least 3:1)</td></tr>
+            <tr><th scope="row">Contrast of text on photos, measured on screenshots</th><td>At least 7:1 (large text at least 4.5:1)</td></tr>
           </tbody>
         </table>
       </div>
@@ -680,7 +687,7 @@ for (const [file, html] of Object.entries(pages)) fs.writeFileSync(path.join(ROO
 // ---------- translated versions (Italian, German) ----------
 // Every visible text and every alt / aria-label / placeholder / title / meta text is looked up in
 // src/i18n/pages.<lang>.json. The build stops if a text has no translation, so no page is left half in English.
-const KEEP = new Set(["Livigno", "WCAG 2.1", "EN", "IT", "DE", "English", "Italiano", "Deutsch", "APT Livigno", "Carosello 3000", "Mottolino",
+const KEEP = new Set(["Livigno", "WCAG 2.1", "WCAG 2.2", "EN", "IT", "DE", "English", "Italiano", "Deutsch", "APT Livigno", "Carosello 3000", "Mottolino",
   "Pizzoccheri", "Sciatt", "Bresaola", "Lago di Livigno", "Dmitrii Filatov", "Unsplash License", "≈ 115 km",
   "Livigno. In:", "Wikipedia: the free encyclopedia", "APT LIVIGNO.", "Winter Olympic Games Milano Cortina 2026", "OPEN-METEO.", "Free Weather API",
   "OPENSTREETMAP CONTRIBUTORS.", "OpenStreetMap", "GOOGLE.", "Material Design 3", "website", "#1f5f8b", "width=device-width, initial-scale=1",

@@ -1,5 +1,5 @@
 // Contact form: accessible validation (error next to the field, focus moves to the first error).
-// The back end is planned for next semester: when ENDPOINTS.contact is set, the data is sent with postJSON.
+// The data is sent as JSON with postJSON to ENDPOINTS.contact (a mock endpoint today, see server.mjs).
 import { ENDPOINTS, postJSON } from "./api.js";
 import { t } from "./i18n.js";
 
@@ -40,13 +40,26 @@ form.addEventListener("submit", async (e) => {
 
   const el = form.elements;
   const data = { name: el.name.value.trim(), email: el.email.value.trim(), message: el.message.value.trim() };
-  try {
-    if (ENDPOINTS.contact) await postJSON(ENDPOINTS.contact, data);
+  if (!ENDPOINTS.contact) {
     form.reset();
     for (const f of fields) f.removeAttribute("aria-invalid");
-    status.textContent = t("Thank you, {name}! Your question is ready to be sent. (Student project: sending will work when the back end is added next semester.)", { name: data.name });
+    status.textContent = t("Thank you, {name}! (Online demo without a server: nothing was sent. Run the project locally to send the form to the test endpoint.)", { name: data.name });
+    return;
+  }
+  const button = form.querySelector("button[type=submit]");
+  button.disabled = true;
+  form.setAttribute("aria-busy", "true");
+  status.textContent = t("Sending…");
+  try {
+    await postJSON(ENDPOINTS.contact, data);
+    form.reset();
+    for (const f of fields) f.removeAttribute("aria-invalid");
+    status.textContent = t("Thank you, {name}! Your question was sent. (Student project: it goes to a test server, not to the real tourist office.)", { name: data.name });
   } catch (error) {
-    console.error(error);
+    // Keep what the user typed, so nothing is lost.
     status.textContent = t("Sorry, your question could not be sent. Please try again later.");
+  } finally {
+    button.disabled = false;
+    form.removeAttribute("aria-busy");
   }
 });

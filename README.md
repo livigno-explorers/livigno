@@ -1,116 +1,113 @@
 # Livigno – mountain adventure all year round
 
-Regional tourism website for Livigno (Italian Alps). Student project – for teaching purposes only.
-Course: Internet Technologies – Client Side, Czech University of Life Sciences Prague, 2026.
+Regional tourism website for Livigno (Italian Alps). **Student project – for teaching purposes only.**
+Course: Internet Technologies – Client Side, Czech University of Life Sciences Prague (CZU), 2026.
 
 **Authors:** Magadeline Ndlovu, Sobin Karakkunnummel, Gayathri Devi Shalini Dileep, Monika Tasheva
 
-## How to open it
+| Link | |
+|---|---|
+| Git repository | https://github.com/livigno-explorers/livigno |
+| Live demo (GitHub Pages) | https://livigno-explorers.github.io/livigno/ |
+| Figma (wireframes, mobile / tablet / desktop) | https://www.figma.com/design/FVTh9Mvo3UoZkHb24DM8IF |
+| Miro (card sorting, sitemap, storyboard, use cases) | https://miro.com/app/board/uXjVEUYR1Fc=/ |
 
-The pages load data with `fetch()`, so open them through a small web server (not by double-clicking):
+## Run it locally
+
+You only need **Node.js 18 or newer** – nothing to install, no build step.
 
 ```sh
-npx serve          # or: python -m http.server
+node server.mjs          # or: npm start
 ```
 
-Then open the address it prints (for example http://localhost:3000).
+Open **http://localhost:8080/** in the browser. The server (`server.mjs`, Node standard library only) serves the website
+and answers the mock API endpoint `POST /api/contact` used by the contact form.
+Do not open the HTML files by double-clicking (`file://`): `fetch()` and the form need the server.
+
+Port 8080 busy? Use `node server.mjs 3000`.
+
+## Stack
+
+Static HTML5, CSS3 (Grid + Flexbox) and plain JavaScript ES modules – **no framework and no runtime library**
+(all JavaScript ≈ 25 KB, 10 KB gzipped). Why: see `PRD.md` → Technical scope.
+
+- `src/build.mjs` (Node) writes the 24 pages (8 pages × English, Italian, German) from shared header/footer and
+  `src/i18n/*.json`. The finished pages are already in the ZIP; run `node src/build.mjs` only after changing the source.
+- `design/make-images.py` (Python + Pillow) makes the WebP photos from `design/source/`.
+- Data: `data/*.json` (mock data) loaded with `fetch()` through `js/api.js`; every address is in `js/config.js`.
+- Third-party APIs: Open-Meteo (live weather, no key) and OpenStreetMap (map).
 
 ## Pages
 
-| Page | File |
-|---|---|
-| Home | `index.html` |
-| Summer | `summer.html` |
-| Winter | `winter.html` |
-| Food & local | `food.html` |
-| Plan your visit | `plan.html` |
-| Sources & image credits | `sources.html` |
-| Accessibility statement | `accessibility.html` |
-| Page not found | `404.html` |
-
-## How the Part 2 requirements are met
-
-| Requirement | How | Where |
+| Page | File (EN) | IT / DE |
 |---|---|---|
-| Based on the Part 1 prototype | Same 5 pages, menu, components and layouts as the Part 1 wireframes | all pages |
-| Fully responsive (mobile, tablet, desktop) | Material Design 3 window size classes: navigation bar at the bottom (< 600 px), navigation rail (600–839 px), top bar with horizontal tabs (≥ 840 px) | `css/style.css` (media queries) |
-| WCAG 2.1 level A (we aimed for AA) | Skip link, landmarks, one `h1` per page, alt text, labels on all form fields, visible focus that is never hidden under the sticky menu, keyboard tabs, errors next to the field, contrast ≥ 4.5:1 also on photos, works at 320 px / 400 % zoom, `prefers-reduced-motion`. Tested: axe-core WCAG 2.2 AA + best practices **0 violations** (24 pages × 3 sizes), pa11y/HTML_CodeSniffer AA **0 errors**, Lighthouse accessibility **100**, keyboard tests in `npm test`. Details: `accessibility.html` | all pages |
-| HTML5 + WAI-ARIA | `header`, `nav`, `main`, `footer`, `section`, `article`, `time`; ARIA tabs pattern (`role="tablist/tab/tabpanel"`, `aria-selected`, arrow keys), `aria-current="page"`, `aria-pressed` on chips and segmented buttons, `aria-live` status messages, `aria-invalid` + `aria-describedby` in the form | `js/main.js`, `js/contact.js` |
-| Valid HTML5 and CSS3 | Checked with html-validate (0 errors) and stylelint (0 errors). Before submitting, also check with https://validator.w3.org and https://jigsaw.w3.org/css-validator/ | – |
-| Flex and Grid | **Grid:** page sections, card grids, `.split` layout, footer, carousel. **Flexbox:** app bar, navigation, chips, buttons, lists, card actions | `css/style.css` |
-| Fast web pages | No frameworks, no web fonts, compressed JPG photos with `width`/`height`, `fetchpriority` on the main photo, `loading="lazy"`, ES modules (deferred), `preconnect` to the weather API. HTML + CSS + JS ≈ 30 KB per page; photos are lazy-loaded. Check again with Lighthouse after the real photos are added | – |
-| AJAX + back-end preparation | All requests go through `js/api.js` (`getJSON`, `postJSON`). Trails and events are loaded from `data/*.json`; next semester only `API_BASE` changes to the back end. The contact form already calls `postJSON` when `ENDPOINTS.contact` is set | `js/api.js`, `js/trails.js`, `js/events.js`, `js/contact.js` |
-| Third-party APIs | **Open-Meteo** weather API (live temperature, snow depth, new snow, wind, "Updated" time) and **OpenStreetMap** map embeds | `js/weather.js`, `summer.html`, `plan.html` |
-| Technical SEO | Unique `title` and `meta description` per page, one `h1`, `canonical`, Open Graph tags, `lang="en"`, clean file names, `sitemap.xml`, `robots.txt`, schema.org JSON-LD (TouristDestination) on the home page, 404 page | all pages |
-| 2 microformats | **hCalendar (h-event):** events on Home (static) and Plan → Events (loaded with fetch). **hCard (h-card):** tourist information in the footer of every page (with h-adr and h-geo) | `index.html`, `js/events.js`, footer |
-| Authors on the first page | Footer of the home page (and every page) | footer |
-| Student-project notice in the header | First line of the header on every page | header |
+| Home | `index.html` | `index-it.html`, `index-de.html` |
+| Summer (trails, filters, "Plan my day") | `summer.html` | `-it`, `-de` |
+| Winter (live weather, tabs) | `winter.html` | `-it`, `-de` |
+| Food & local | `food.html` | `-it`, `-de` |
+| Plan your visit (tabs, events, FAQ, contact form) | `plan.html` | `-it`, `-de` |
+| Sources & image credits | `sources.html` | `-it`, `-de` |
+| Accessibility statement | `accessibility.html` | `-it`, `-de` |
+| Page not found | `404.html` | `-it`, `-de` |
 
-## Usability heuristics from Part 1 – fixed
+Required components (B1): **form with validation** – contact form (`plan.html`); **list loaded from data** – trails and events
+(`data/*.json`); **interactive components** – tabs (`plan.html`, `winter.html`), filter chips, segmented buttons.
 
-- FAQ added (Plan your visit → FAQ).
-- Snow card shows **"Updated: date, time"**.
-- Error states built: form errors, "no trail matches → Clear filters", "data not available" messages.
-- Outlined text fields with **floating labels** (the label no longer disappears).
-- **404 page** with links to the main sections.
+## Project documents
 
-## Tests (end-to-end)
+| File | Content |
+|---|---|
+| `PRD.md` | Goal, users, technical scope (stack + why), 12 increments with user stories and "When …, then …" criteria, decision log |
+| `DoD.md` | Definition of Done: 10 Yes/No items, each with how it is checked |
+| `AI-LOG.md` | AI tools and key prompts per increment, and what the AI got wrong |
+| `EVALUATION.md` | Every requirement, acceptance criterion and DoD item marked met / partly met / not met, with evidence; reflection |
+| `design/DESIGN.md` | Design tokens, allowed colour pairs with contrast ratios, buttons, forms, focus, breakpoints |
+| `design/ASSETS.md` | Origin and licence of every asset |
+| `evidence/` | Lighthouse report for every page, W3C validator results, test output, accessibility notes |
+
+## Tests
 
 ```sh
 npm install                      # @playwright/test + @axe-core/playwright (pinned versions)
 npx playwright install chromium  # once
-npm test                         # 142 tests (desktop + mobile, all 3 languages)
+npm test                         # 190 end-to-end tests (desktop + mobile, all 3 languages)
 ```
 
-The tests check every acceptance criterion in `PRD.md`: no console errors, one `h1`, the student notice,
-0 axe (WCAG 2.2 AA + best practices) violations on every page, keyboard (every focus visible, never under the
-sticky menu, skip link works), no sideways scrolling from 320 px and with bigger text spacing, navigation, trail filters, "Plan my day", weather API
-(answered by the test, no network needed), tabs with arrow keys, form validation, and the site with
-JavaScript turned off. Plan: `PRD.md` · Definition of Done: `DoD.md` · Reflection: `REFLECTION.md`.
-
-## Languages
-
-English is the default (`index.html`, `summer.html`, …). Italian and German versions are built next to them
-(`index-it.html`, `index-de.html`, …) from the dictionaries in `src/i18n/pages.it.json` and `src/i18n/pages.de.json`;
-texts written by JavaScript are in `js/i18n.js`. The header has an EN / IT / DE switch, and every page lists its
-other languages with `<link rel="alternate" hreflang>`. `node src/build.mjs` stops with a list if any text has no translation.
+The tests start `node server.mjs 4173` themselves. They check every acceptance criterion in `PRD.md`: no console errors,
+one `h1`, the student notice, 0 axe violations (WCAG 2.2 AA + best practices, and AAA text contrast 7:1) on every page, keyboard and focus,
+no sideways scrolling from 320 px, filters, "Plan my day", weather API, tabs, form validation, JSON sent to the mock
+endpoint, error and empty states, and the site with JavaScript turned off. Last run: `evidence/tests.txt`.
 
 ## Works without JavaScript
 
-All content is in the HTML. JavaScript only adds features (filters, tabs, weather, form).
-With JavaScript off, every tab section is shown with its own heading, and trails and events are listed.
-Screen readers use JavaScript normally, so they get the full interactive version with ARIA.
+All content is in the HTML; JavaScript only adds features (filters, tabs, live weather, sending the form).
 
 ## Project structure
 
 ```text
-index.html, summer.html, winter.html, food.html, plan.html, sources.html, accessibility.html, 404.html
-*-it.html, *-de.html  Italian and German versions (built)
-css/style.css        design (Material Design 3 tokens, responsive)
-js/api.js            all data requests (AJAX) + API addresses
-js/main.js           tabs, segmented buttons (all pages)
-js/trails.js         Summer: trails, search, filters, "Plan my day" (localStorage)
-js/weather.js        Winter: Open-Meteo weather API
-js/events.js         Plan: events list (h-event)
-js/contact.js        Plan: contact form validation
-data/                trails.json, events.json (sample data), photos.json (photo credits)
-img/logo.svg         logo, drawn by the authors
-img/photos/*.jpg     photos (list + credits in data/photos.json → shown on sources.html)
-src/                 build script: generates the HTML pages from shared header/footer
-sitemap.xml, robots.txt
+README.md  PRD.md  DoD.md  AI-LOG.md  EVALUATION.md
+server.mjs                local server + mock API (POST /api/contact)
+index.html … 404.html     8 pages in English; *-it.html, *-de.html  Italian and German
+css/style.css             design tokens (Material Design 3) and responsive layout
+js/config.js              ALL API addresses (data, contact endpoint, weather API)
+js/api.js                 getJSON / postJSON (fetch with timeout and error handling)
+js/main.js                tabs, segmented buttons      js/trails.js   trails, filters, Plan my day
+js/weather.js             Open-Meteo weather           js/events.js   events (h-event)
+js/contact.js             form validation + sending    js/i18n.js     texts written by JavaScript (IT/DE)
+data/                     trails, events (EN/IT/DE mock data), photos.json (credits)
+img/logo.svg              logo and favicon (SVG)
+img/photos/*.webp         photos in up to 4 widths
+design/                   DESIGN.md, ASSETS.md, make-images.py, source/ (original JPGs, logo SVG)
+evidence/                 lighthouse/, w3c/, tests.txt, photo contrast, accessibility notes
+src/                      build.mjs, illustrations.mjs, i18n/ (IT/DE dictionaries)
+tests/e2e.spec.js         end-to-end tests             sitemap.xml, robots.txt
 ```
-
-To change the shared header or footer, edit `src/build.mjs` and run `node src/build.mjs`.
-
-## How we worked
-
-We planned in small increments (`PRD.md`), agreed on one Definition of Done (`DoD.md`) and checked every increment
-against it before committing. We also used an AI coding assistant to draft code and texts; every change was reviewed,
-tested and, where needed, corrected by us – see `REFLECTION.md` for the bugs our checks caught.
 
 ## Notes
 
-- Events and trails are **sample data** and are marked as such on the pages.
-- No ski pass prices are copied, because they change every season; the site links to the official site.
-- Photos: save them in `img/photos/` with the exact file names from `data/photos.json` (about 1600 px wide, under 300 KB). Fill in author, licence and link in `data/photos.json` and run `node src/build.mjs` – the credits table on `sources.html` updates itself. Until then, labelled placeholder drawings are shown.
-- If the site is published somewhere other than `https://livigno-explorers.github.io/livigno/`, change `SITE` in `src/build.mjs` and rebuild (used for canonical links and the sitemap).
+- Trails and events are **sample data** and are marked as such on the pages.
+- The contact form sends its JSON to a **test endpoint** that stores nothing. The GitHub Pages demo has no server,
+  so there the form only validates and shows a demo message (`js/config.js` sets no contact address on `github.io`).
+- No API keys, passwords or personal data are in the project.
+- If the site is published somewhere other than `https://livigno-explorers.github.io/livigno/`, change `SITE` in
+  `src/build.mjs` and rebuild (canonical links, Open Graph and sitemap use it).
